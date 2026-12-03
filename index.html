@@ -135,7 +135,19 @@ const SUPABASE_URL = 'https://ioltypshmepcjqddv.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_AQo_1WEpeUi4l7xZ50FeJQ_m-KSl9dv';
 const supabaseReady = !!(SUPABASE_URL && SUPABASE_ANON_KEY && window.supabase);
 if(!supabaseReady) console.error('Northstar Supabase client did not initialize. Check network access and Supabase JS CDN.');
-const supabaseClient = supabaseReady ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+const supabaseClient = supabaseReady ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+ global:{fetch:async(input,init)=>{
+  let lastError;
+  for(let attempt=0;attempt<3;attempt++){
+   try{return await fetch(input,init)}
+   catch(err){
+    lastError=err;
+    if(attempt<2) await new Promise(resolve=>setTimeout(resolve,700*(attempt+1)));
+   }
+  }
+  throw lastError;
+ }}
+}) : null;
 async function saveProfileToSupabase(profile){
   if(!supabaseReady) return;
   const {data:{user:authUser}} = await supabaseClient.auth.getUser();
