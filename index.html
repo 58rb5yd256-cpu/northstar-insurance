@@ -260,6 +260,19 @@ body{background:linear-gradient(180deg,#f2f8fd,#f7faff 48%,#eef6fc);color:var(--
  filter:blur(4px)!important;transform:scale(1.015)!important;opacity:1!important;
 }
 
+/* FIX: on narrow phones, the authenticated shell must not retain the desktop
+   245px sidebar grid track after the sidebar is hidden. */
+@media(max-width:650px){
+  #appView:not(.hidden){display:block!important;width:100%!important;max-width:100%!important}
+  #appView.app-shell{display:block!important;width:100%!important;max-width:100%!important;grid-template-columns:minmax(0,1fr)!important}
+  #appView .workspace{display:flex!important;flex-direction:column!important;width:100%!important;max-width:100%!important;min-width:0!important;margin:0!important}
+  #appView .topbar{width:100%!important;min-width:0!important}
+  #appView .main{width:100%!important;max-width:100%!important;min-width:0!important;margin:0!important}
+  #appView .sidebar{display:none!important}
+  #appView .mobile-nav{left:0!important;right:0!important;width:100%!important}
+  html,body{width:100%!important;max-width:100%!important;overflow-x:hidden!important}
+}
+
 </style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
