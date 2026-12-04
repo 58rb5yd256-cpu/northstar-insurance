@@ -273,6 +273,50 @@ body{background:linear-gradient(180deg,#f2f8fd,#f7faff 48%,#eef6fc);color:var(--
   html,body{width:100%!important;max-width:100%!important;overflow-x:hidden!important}
 }
 
+
+/* LOGIN — restore the two-part property-photo / light sign-in layout */
+@media(max-width:650px){
+  #authView{display:block!important;width:100%!important;min-height:100svh!important;min-height:100dvh!important;padding:0!important;background:#f8f9fc!important;overflow-x:hidden!important;isolation:auto!important}
+  #authView:before{display:none!important}
+  #authView>.auth{display:flex!important;flex-direction:column!important;justify-content:flex-start!important;align-items:stretch!important;gap:0!important;width:100%!important;min-height:100svh!important;min-height:100dvh!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;background:#f8f9fc!important;box-shadow:none!important;overflow:visible!important}
+  #authView .auth-art{position:relative!important;display:flex!important;flex:0 0 375px!important;width:100%!important;height:375px!important;min-height:375px!important;max-height:none!important;flex-direction:column!important;justify-content:space-between!important;align-items:stretch!important;gap:0!important;padding:calc(env(safe-area-inset-top,0px) + 30px) 24px 22px!important;color:#fff!important;background:linear-gradient(180deg,rgba(24,24,51,.22),rgba(24,24,51,.66)),url("https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1800&q=90") center 52%/cover no-repeat!important;overflow:hidden!important}
+  #authView .auth-art .brand{display:flex!important;color:#fff!important;font-size:21px!important;gap:12px!important;text-shadow:0 2px 10px #15152a88}
+  #authView .auth-art .brand small{color:#e8c779!important;font-size:9px!important;letter-spacing:2.3px!important}
+  #authView .auth-art .logo{width:54px!important;height:54px!important;flex:0 0 54px!important}
+  #authView .auth-art .logo svg{width:40px!important}
+  #authView .auth-art .auth-copy{display:block!important;max-width:100%!important;margin-top:auto!important}
+  #authView .auth-art .auth-copy .eyebrow{color:#e8c779!important;font-size:9px!important;letter-spacing:2px!important}
+  #authView .auth-art .auth-copy h1{font:500 clamp(30px,7vw,39px)/1.08 Georgia,serif!important;color:#fff!important;margin:12px 0!important;letter-spacing:-.7px!important}
+  #authView .auth-art .auth-copy p{font-size:12px!important;line-height:1.55!important;color:#fff!important;margin:0!important;max-width:560px}
+  #authView .auth-art>div:last-child{display:block!important;font-size:10px!important;color:#ffffffdf!important;border-top:1px solid #ffffff66!important;padding-top:13px!important;margin-top:14px!important}
+  #authView .auth-form{display:block!important;flex:1 0 auto!important;width:100%!important;max-width:none!important;margin:0!important;padding:34px 24px calc(34px + env(safe-area-inset-bottom,0px))!important;background:#f8f9fc!important;border:0!important;border-radius:0!important;box-shadow:none!important;backdrop-filter:none!important;overflow:visible!important}
+  #authView .auth-form>.brand{display:flex!important;margin:0 0 30px!important;color:#292542!important;font-size:22px!important}
+  #authView .auth-form>.brand small{color:#c59a4b!important;font-size:9px!important;letter-spacing:2.3px!important}
+  #authView .auth-form>.brand .logo{width:54px!important;height:54px!important}
+  #authView #loginPanel,#authView #registerPanel,#authView #forgotPanel{width:100%!important;margin:0!important;padding:0!important}
+  #authView .auth-form h2{font-size:34px!important;line-height:1.1!important;color:#30294f!important;text-shadow:none!important;margin:10px 0 8px!important}
+  #authView .auth-form .eyebrow{color:#b58b42!important;text-shadow:none!important;font-size:10px!important;letter-spacing:2.5px!important}
+  #authView .auth-form .lead{color:#77758e!important;text-shadow:none!important;font-size:14px!important;line-height:1.55!important;margin:0 0 24px!important}
+  #authView .field{margin-bottom:17px!important}
+  #authView .field label{color:#514b70!important;text-shadow:none!important;font-size:12px!important}
+  #authView .field input{width:100%!important;min-height:54px!important;padding:14px 15px!important;background:#fff!important;color:#292542!important;border:1px solid #e2dfeb!important;border-radius:14px!important;font-size:16px!important}
+  #authView .checkline{color:#77758e!important;text-shadow:none!important;font-size:12px!important}
+  #authView .link{color:#7664c8!important;text-shadow:none!important}
+  #authView .btn.primary{width:100%!important;min-height:58px!important;border-radius:16px!important;background:linear-gradient(105deg,#7664c8,#a18be5)!important;color:#fff!important;box-shadow:0 10px 24px rgba(118,100,200,.22)!important;font-size:14px!important}
+  #authView .auth-divider{display:flex!important;align-items:center!important;gap:13px!important;margin:24px 0 14px!important;color:#8b879b!important;font-size:10px!important;font-weight:850!important;letter-spacing:1.6px!important}
+  #authView .auth-divider:before,#authView .auth-divider:after{content:""!important;height:1px!important;flex:1!important;background:#e2dfeb!important}
+  #authView .faceid-button{width:100%!important;min-height:54px!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:11px!important;border:1px solid #ded9ed!important;border-radius:14px!important;background:#fff!important;color:#51477f!important;font-size:13px!important;font-weight:800!important}
+  #authView .faceid-symbol{font-size:21px!important;line-height:1!important}
+  #authView .auth-switch{color:#77758e!important;text-shadow:none!important;font-size:13px!important;margin:27px 0 0!important}
+  #authView .auth-switch button{color:#7664c8!important;text-shadow:none!important}
+  #authView .auth-foot{margin-top:22px!important;color:#9290a2!important;text-align:center!important;text-shadow:none!important;font-size:10px!important;line-height:1.65!important}
+  #authView .auth-foot p{margin:7px 0!important}
+  #authView .auth-assurance{color:#77758e!important;font-size:11px!important}
+  #authView .auth-legal,#authView .auth-copyright{color:#9290a2!important;font-size:10px!important}
+  #authView .msg{color:#a84d55!important;text-shadow:none!important}
+  #authView #registerPanel .row2{grid-template-columns:1fr!important}
+}
+
 </style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
@@ -293,8 +337,15 @@ body{background:linear-gradient(180deg,#f2f8fd,#f7faff 48%,#eef6fc);color:var(--
      <label class="checkline"><input type="checkbox" checked> Remember me on this device</label>
      <button class="btn primary full" type="submit">Sign in securely →</button>
     </form>
-    <div class="msg" id="authMsg"></div><div class="auth-switch">New to Northstar? <button id="showRegister">Create an account</button></div>
-    <div class="auth-foot">Secure account access · Terms of Service · Privacy Notice<br>Northstar private client portal.</div>
+    <div class="auth-divider"><span>OR CONTINUE WITH</span></div>
+    <button type="button" class="faceid-button" id="faceIdBtn"><span class="faceid-symbol">⌗</span><span>Sign in with Face ID</span></button>
+    <div class="msg" id="authMsg" aria-live="polite"></div>
+    <div class="auth-switch">New to Northstar? <button id="showRegister">Create an account</button></div>
+    <div class="auth-foot">
+     <p class="auth-assurance">Your information is protected with secure account access.</p>
+     <p class="auth-legal">By continuing, you agree to the Northstar Terms of Service and Privacy Notice.</p>
+     <p class="auth-copyright">© 2026 Northstar Insurance Group</p>
+    </div>
    </div>
    <div id="registerPanel" class="hidden">
     <div class="eyebrow">BECOME A PRIVATE CLIENT</div><h2>Create your account</h2><p class="lead">Set up your customer profile in a few simple steps.</p>
@@ -394,6 +445,7 @@ function loadPortalState(){
 function toast(t){$('toast').textContent=t;$('toast').style.display='block';clearTimeout(window.tt);window.tt=setTimeout(()=>$('toast').style.display='none',3000)}
 function authPanel(which){['loginPanel','registerPanel','forgotPanel'].forEach(x=>$(x).classList.toggle('hidden',x!==which));$('authMsg').textContent=''}
 $('showRegister').onclick=()=>authPanel('registerPanel');$('showLogin').onclick=()=>authPanel('loginPanel');$('forgotBtn').onclick=()=>authPanel('forgotPanel');$('forgotBack').onclick=()=>authPanel('loginPanel');
+$('faceIdBtn').onclick=()=>{$('authMsg').textContent='Face ID sign-in is not yet enrolled for this account. Please sign in with your password.'};
 
 $('registerForm').onsubmit=async e=>{
  e.preventDefault();
