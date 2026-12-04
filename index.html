@@ -247,11 +247,13 @@ $('loginForm').onsubmit=async e=>{
  if(error){$('authMsg').textContent=error.message;return}
  const meta=data.user.user_metadata||{};
  user={first:meta.first_name||email.split('@')[0],last:meta.last_name||'',email,phone:meta.phone||'',address:meta.address||''};
+ // Authentication succeeded. The profile table is optional; use the verified
+ // auth user metadata as the fallback so an RLS policy issue cannot block sign-in.
  try{
-  const {data:profile,error:profileError}=await supabaseClient.from('profiles').upsert({id:data.user.id,first_name:user.first,last_name:user.last,phone:user.phone||null,address:user.address||null}).select('first_name,last_name,phone,address').single();
-  if(profileError) throw profileError;
+  const {data:profile,error:profileError}=await supabaseClient.from('profiles').select('first_name,last_name,phone,address').eq('id',data.user.id).maybeSingle();
+  if(profileError)console.warn('Optional profile read skipped:',profileError.message);
   if(profile)user={...user,first:profile.first_name||user.first,last:profile.last_name||user.last,phone:profile.phone||user.phone,address:profile.address||user.address};
- }catch(err){console.error('Profile sync:',err);$('authMsg').textContent='Signed in, but profile data could not be loaded: '+err.message;return}
+ }catch(err){console.warn('Optional profile read skipped:',err)}
  openApp();
 };
 $('forgotForm').onsubmit=async e=>{e.preventDefault();const email=$('forgotEmail')?.value?.trim()||$('loginEmail').value.trim();if(supabaseReady){if(!email){$('forgotMsg').textContent='Enter your account email address.';return}const {error}=await supabaseClient.auth.resetPasswordForEmail(email,{redirectTo:location.href});$('forgotMsg').textContent=error?error.message:'If an account exists for that address, password reset instructions have been sent.'}else{$('forgotMsg').textContent='Connect Supabase to enable real password reset emails.'}};
@@ -259,7 +261,7 @@ function openApp(){ $('authView').classList.add('hidden');$('appView').classList
 $('logout').onclick=async()=>{if(supabaseReady)await supabaseClient.auth.signOut();$('appView').classList.add('hidden');$('authView').classList.remove('hidden');authPanel('loginPanel');toast('You have signed out.')};
 
 // Restore an existing Supabase session when the customer reopens the app.
-(async()=>{if(!supabaseReady)return;try{const {data:{session}}=await supabaseClient.auth.getSession();if(session?.user){const au=session.user,meta=au.user_metadata||{};user={first:meta.first_name||au.email.split('@')[0],last:meta.last_name||'',email:au.email,phone:meta.phone||'',address:meta.address||''};const {data:profile}=await supabaseClient.from('profiles').select('first_name,last_name,phone,address').eq('id',au.id).maybeSingle();if(profile)user={...user,first:profile.first_name||user.first,last:profile.last_name||user.last,phone:profile.phone||user.phone,address:profile.address||user.address};openApp();}}catch(err){console.warn('Session restore failed',err)}})();
+(async()=>{if(!supabaseReady)return;try{const {data:{session}}=await supabaseClient.auth.getSession();if(session?.user){const au=session.user,meta=au.user_metadata||{};user={first:meta.first_name||au.email.split('@')[0],last:meta.last_name||'',email:au.email,phone:meta.phone||'',address:meta.address||''};try{const {data:profile,error}=await supabaseClient.from('profiles').select('first_name,last_name,phone,address').eq('id',au.id).maybeSingle();if(error)console.warn('Optional profile read skipped:',error.message);if(profile)user={...user,first:profile.first_name||user.first,last:profile.last_name||user.last,phone:profile.phone||user.phone,address:profile.address||user.address};}catch(profileErr){console.warn('Optional profile read skipped:',profileErr)}openApp();}}catch(err){console.warn('Session restore failed',err)}})();
 $('notifications').onclick=()=>toast('You are all caught up. No new notifications.');
 function title(k,t,s){return `<div class="page-title"><div class="eyebrow">${k}</div><h1>${t}</h1><p>${s}</p></div>`}
 function productCards(){return `<div class="products">${products.map((p,i)=>`<article class="product glass" data-product="${i}"><img src="${photos[p[3]]}" alt="${p[0]}"><div class="body"><b>${p[0]}</b><p>${p[1]}</p><span>Explore coverage →</span></div></article>`).join('')}</div>`}
