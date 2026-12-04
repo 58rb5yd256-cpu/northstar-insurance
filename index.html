@@ -149,6 +149,12 @@ body{background:linear-gradient(180deg,#f2f8fd,#f7faff 48%,#eef6fc);color:var(--
 .itemicon,.feature .ficon{background:#e5f4fc;color:#117eb7}
 
 
+
+/* Keep login and authenticated app mutually exclusive. */
+#authView.hidden{display:none!important}
+#appView.hidden{display:none!important}
+#authView:not(.hidden){display:grid!important}
+#appView:not(.hidden){display:grid!important}
 /* LOGIN PAGE — full-bleed blurred property photograph, with no colour panel or overlay */
 #authView{
  position:relative!important;isolation:isolate!important;display:grid!important;place-items:center!important;
