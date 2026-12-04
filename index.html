@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#7664c8"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Northstar"><title>Northstar Private Insurance</title>
+<meta name="theme-color" content="#7664c8"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Northstar"><title>Northstar Private Insurance</title>
 <style>
 :root{
  --purple:#7664c8;--purple2:#a493ec;--purple3:#eeeaff;--teal:#178b80;--gold:#c59a4b;
@@ -13,7 +13,14 @@
 /* Branded artwork continues behind the iPhone standalone status area */
 html{background:#292542}
 body::before{content:"";position:fixed;z-index:-1;top:0;left:0;right:0;height:calc(env(safe-area-inset-top,0px) + 30px);background:linear-gradient(180deg,rgba(41,36,76,.48),rgba(41,36,76,.68)),url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=85') center 38%/cover no-repeat;pointer-events:none}
-@media(display-mode:standalone){body{padding-top:0;background-color:#292542}#authView,#appView{padding-top:env(safe-area-inset-top,0px)}}
+@media(display-mode:standalone){
+ body{padding-top:0;background:#292542}
+ #authView,#appView{padding-top:0}
+ #authView .auth-wrap{min-height:100dvh;padding-top:calc(28px + env(safe-area-inset-top,0px));padding-bottom:28px}
+ #authView .auth-art{padding-top:calc(34px + env(safe-area-inset-top,0px))}
+ #appView .topbar{padding-top:env(safe-area-inset-top,0px)}
+}
+
 
 body{background:radial-gradient(ellipse at 12% 5%,#e0d9ff 0,transparent 38%),radial-gradient(ellipse at 90% 80%,#d5f0e9 0,transparent 38%),linear-gradient(135deg,#f4f1ff,#e9f3f1);background-attachment:fixed}
 button,input,select,textarea{font:inherit}button{cursor:pointer}
