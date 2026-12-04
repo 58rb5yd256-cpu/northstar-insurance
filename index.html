@@ -243,7 +243,7 @@ $('loginForm').onsubmit=async e=>{
  openApp();
 };
 $('forgotForm').onsubmit=async e=>{e.preventDefault();const email=$('forgotEmail')?.value?.trim()||$('loginEmail').value.trim();if(supabaseReady){if(!email){$('forgotMsg').textContent='Enter your account email address.';return}const {error}=await supabaseClient.auth.resetPasswordForEmail(email,{redirectTo:location.href});$('forgotMsg').textContent=error?error.message:'If an account exists for that address, password reset instructions have been sent.'}else{$('forgotMsg').textContent='Connect Supabase to enable real password reset emails.'}};
-function openApp(){ $('authView').classList.add('hidden');$('appView').classList.remove('hidden');$('avatar').textContent=(user.first[0]+user.last[0]).toUpperCase();go('home')}
+function openApp(){ $('authView').classList.add('hidden');$('appView').classList.remove('hidden');$('avatar').textContent=(user.first[0]+user.last[0]).toUpperCase();history.replaceState({northstar:true,page:'home',scrollTop:0,selectedProduct},'',location.pathname+location.search+'#home');renderRoute('home',0)}
 $('logout').onclick=async()=>{if(supabaseReady)await supabaseClient.auth.signOut();$('appView').classList.add('hidden');$('authView').classList.remove('hidden');authPanel('loginPanel');toast('You have signed out.')};
 
 // Restore an existing Supabase session when the customer reopens the app.
@@ -340,7 +340,29 @@ function notificationModal(){const unread=notificationsList.filter(n=>n.unread).
 
 function profilePage(){return `${title('ACCOUNT SETTINGS','Profile & security','Manage your personal details and review the security controls for this demo account.') }<div class="gridcards"><section class="panel glass"><div class="item"><div class="avatar">${user.first[0]}${user.last[0]}</div><div><b>${user.first} ${user.last}</b><small>${user.email}</small></div><span class="badge">Demo profile</span></div>${[['Mobile phone',user.phone||'Not provided'],['Residential address',user.address||'Not provided'],['Account reference','NS-DEMO-104829'],['Account type','Private client demo']].map(x=>`<div class="item"><div><small>${x[0]}</small><b style="display:block;margin-top:4px">${x[1]}</b></div></div>`).join('')}<button class="btn secondary" id="editProfile" style="margin-top:14px">Edit personal details</button></section><section class="panel glass"><h3>Security centre</h3><div class="security-row"><div><b style="font-size:11px">Password</b><small style="display:block;color:var(--muted);font-size:9px;margin-top:4px">Last updated: demo setup</small></div><button class="link" id="changePassword">Change →</button></div><div class="security-row"><div><b style="font-size:11px">Two-factor authentication</b><small style="display:block;color:var(--muted);font-size:9px;margin-top:4px">Additional sign-in protection</small></div><span class="badge">Demo enabled</span></div><div class="security-row"><div><b style="font-size:11px">Biometric sign-in</b><small style="display:block;color:var(--muted);font-size:9px;margin-top:4px">Native Face ID requires mobile app integration</small></div><span class="badge pending">Not connected</span></div><div class="security-row"><div><b style="font-size:11px">Active session</b><small style="display:block;color:var(--muted);font-size:9px;margin-top:4px">This browser · Demo session</small></div><span class="badge">Current</span></div><p style="font-size:9px;color:var(--muted);line-height:1.6;margin-top:13px">This prototype does not provide production-grade authentication, encryption, device management or account recovery.</p></section></div>`}
 const render={home,policies:policiesPage,products:productsPage,productDetail:productDetailPage,quotes:quotesPage,documents:documentsPage,notifications:notificationsPage,claims:claimsPage,payments:paymentsPage,beneficiaries:beneficiariesPage,sharing:sharingPage,profile:profilePage,more:morePage,legacy:legacyPage};
-function go(page){currentPage=page;document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));$('main').innerHTML=render[page]();window.scrollTo({top:0,behavior:'smooth'});bindPage()}
+function renderRoute(page,scrollTop=0){
+ currentPage=page;
+ document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
+ $('main').innerHTML=render[page]();
+ bindPage();
+ requestAnimationFrame(()=>{$('main').scrollTop=scrollTop||0});
+}
+function go(page,options={}){
+ if(!render[page])return;
+ const main=$('main');
+ if(history.state?.northstar&&main)history.replaceState({...history.state,scrollTop:main.scrollTop,selectedProduct},'',location.pathname+location.search+'#'+(currentPage||'home'));
+ if(!options.fromPop&&history.state?.page!==page){
+  history.pushState({northstar:true,page,scrollTop:0,selectedProduct},'',location.pathname+location.search+'#'+page);
+ }
+ renderRoute(page,options.fromPop?options.scrollTop||0:0);
+}
+window.addEventListener('popstate',event=>{
+ const state=event.state;
+ if(state?.northstar&&state.page&&render[state.page]){
+  if(typeof state.selectedProduct==='number')selectedProduct=state.selectedProduct;
+  renderRoute(state.page,state.scrollTop||0);
+ }
+});
 function bindPage(){
  document.querySelectorAll('[data-product]').forEach(el=>el.onclick=()=>productDetail(+el.dataset.product));
  document.querySelectorAll('[data-policy]').forEach(el=>el.onclick=()=>policyDetail(+el.dataset.policy));
