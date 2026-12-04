@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#7664c8"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Northstar"><title>Northstar Private Insurance</title>
 <style>
 :root{
@@ -61,6 +61,19 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}
 .notif-count{margin-left:auto;background:#eee9ff;color:#6755ad;border-radius:20px;padding:3px 7px;font-size:8px;font-weight:900}.bell-dot{position:absolute;top:-4px;right:-4px;min-width:15px;height:15px;border-radius:20px;background:#d96b76;color:white;font-size:8px;display:grid;place-items:center;border:2px solid #fff}.circlebtn{position:relative}.notif-toolbar{display:flex;gap:9px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:15px 0}.notif-list{display:grid;gap:10px}.notif-item{display:flex;gap:13px;align-items:flex-start;padding:16px;border-radius:17px}.notif-item.unread{border:1px solid #b8a9ec;background:linear-gradient(120deg,#f4f0ffdd,#ffffffb8);box-shadow:0 9px 25px #7664c81a}.notif-icon{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(145deg,#eee8ff,#e2f5ef);font-size:18px;flex-shrink:0}.notif-copy{flex:1;min-width:0}.notif-copy b{font-size:11px}.notif-copy p{font-size:10px;line-height:1.65;color:var(--muted);margin:5px 0}.notif-copy small{font-size:9px;color:var(--muted)}.notif-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}.notif-actions button{font-size:9px}.unread-pill{display:inline-block;border-radius:20px;background:#eee9ff;color:#6652b0;font-size:8px;padding:4px 7px;margin-left:6px;font-weight:850}
 @media(max-width:760px){.doc-grid{grid-template-columns:1fr}.doc-toolbar input{flex:1;min-width:130px}.mobile-nav button{font-size:8px}}
 @media(max-width:900px){.app-shell{grid-template-columns:205px 1fr}.main{padding:24px 20px 40px}.products{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}.topbar{padding:0 20px}}
+/* Native-feeling mobile scrolling: prevent page bounce/zoom while keeping the content area scrollable */
+html,body{overscroll-behavior:none}
+body{touch-action:pan-y}
+input,select,textarea{font-size:16px;touch-action:manipulation}
+button,a,[role="button"]{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+@media(max-width:650px){
+ body:has(#appView:not(.hidden)){height:100dvh;min-height:100dvh;overflow:hidden}
+ #appView.app-shell{height:100dvh;min-height:0;overflow:hidden;overscroll-behavior:none}
+ #appView .workspace{height:100%;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+ #appView .topbar{position:relative;top:auto;left:auto;right:auto;z-index:20;flex:0 0 62px}
+ #appView .main{flex:1 1 auto;min-height:0;height:auto;overflow-y:auto;overflow-x:hidden;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+ #appView .mobile-nav{position:fixed;bottom:0;left:0;right:0;z-index:25;overscroll-behavior:none;touch-action:pan-x}
+}
 @media(max-width:650px){
  .auth-wrap{padding:0;display:block}.auth{display:flex;flex-direction:column;min-height:100vh;border-radius:0;box-shadow:none}.auth-art{min-height:220px;height:26svh;max-height:260px;padding:18px 22px}.auth-copy h1{font-size:30px;margin:8px 0}.auth-copy p{font-size:10px;margin:0}.auth-form{padding:25px 22px 30px;justify-content:flex-start}.auth-form h2{font-size:25px}
  .app-shell{display:block;min-height:100vh}.sidebar{display:none}.topbar{height:62px;padding:0 15px}.topbar .brand .logo{width:37px;height:37px}.topbar .brand{font-size:13px}.main{padding:20px 14px 95px}.page-title h1{font-size:23px}.hero{padding:20px}.hero strong{font-size:29px}.stats{gap:9px}.stat{padding:12px}.stat b{font-size:17px}.products{gap:10px}.product img{height:100px}.product .body{padding:10px}.product p{font-size:9px}.columns{grid-template-columns:1fr}.gridcards{grid-template-columns:1fr}.dashboard-grid{grid-template-columns:1fr}.quick-actions{grid-template-columns:repeat(2,1fr)}.detail-hero{grid-template-columns:1fr}.detail-hero img{height:165px}.detail-panels{grid-template-columns:1fr}.mobile-nav{position:fixed;bottom:0;left:0;right:0;z-index:25;display:flex;justify-content:space-around;padding:8px 3px calc(8px + env(safe-area-inset-bottom));background:rgba(249,247,255,.83);border-top:1px solid #fff;backdrop-filter:blur(20px)}.mobile-nav button{border:0;background:none;color:#817b9b;font-size:9px;display:grid;gap:4px;justify-items:center}.mobile-nav button span{font-size:17px}.mobile-nav button.active{color:#7664c8;font-weight:900}
