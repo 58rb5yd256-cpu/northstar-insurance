@@ -436,6 +436,33 @@ body{background:linear-gradient(180deg,#f2f8fd,#f7faff 48%,#eef6fc);color:var(--
  #authView .auth-legal,#authView .auth-copyright{font-size:10px!important}
 }
 
+
+/* Use the full iPhone height: generous spacing and footer pinned to the lower edge */
+@media(max-width:650px){
+ #authView:not(.hidden),#authView>.auth{height:100dvh!important;min-height:100dvh!important;max-height:100dvh!important}
+ #authView>.auth{display:flex!important;flex-direction:column!important;overflow:hidden!important}
+ #authView .auth-art{flex:0 0 34dvh!important;height:34dvh!important;min-height:34dvh!important;max-height:34dvh!important;padding:calc(env(safe-area-inset-top,0px) + 14px) 23px 17px!important}
+ #authView .auth-form{position:relative!important;display:flex!important;flex:1 1 0!important;flex-direction:column!important;min-height:0!important;height:66dvh!important;padding:15px 24px calc(env(safe-area-inset-bottom,0px) + 12px)!important;overflow:hidden!important}
+ #authView .auth-form>.brand{flex:0 0 auto!important;margin:0 0 15px!important}
+ #authView #loginPanel{position:relative!important;display:flex!important;flex:1 1 0!important;flex-direction:column!important;justify-content:flex-start!important;align-self:stretch!important;width:100%!important;height:100%!important;min-height:0!important;margin:0!important;padding:0 0 92px!important;overflow:hidden!important}
+ #authView #loginPanel>.eyebrow{font-size:9px!important}
+ #authView #loginPanel h2{font-size:clamp(32px,7vw,39px)!important;line-height:1.08!important;margin:7px 0 9px!important}
+ #authView #loginPanel .lead{font-size:13px!important;line-height:1.5!important;margin:0 0 17px!important}
+ #authView #loginForm{flex:0 0 auto!important;margin:0!important}
+ #authView .field{margin:0 0 12px!important}
+ #authView .field label{font-size:12px!important;margin:0 0 5px!important}
+ #authView .field input{height:51px!important;min-height:51px!important;padding:11px 14px!important;font-size:16px!important}
+ #authView .checkline{font-size:11px!important;margin:1px 0 12px!important}
+ #authView .btn.primary{height:55px!important;min-height:55px!important;font-size:14px!important}
+ #authView .auth-divider{font-size:9px!important;margin:15px 0 10px!important}
+ #authView .faceid-button{height:50px!important;min-height:50px!important;font-size:12px!important}
+ #authView .auth-switch{font-size:12px!important;margin:16px 0 0!important}
+ #authView .auth-foot{position:absolute!important;left:0!important;right:0!important;bottom:0!important;margin:0!important;padding:12px 0 max(4px,env(safe-area-inset-bottom,0px))!important;font-size:10px!important;line-height:1.5!important;text-align:center!important}
+ #authView .auth-foot p{margin:5px 0!important}
+ #authView .auth-assurance{font-size:11px!important}
+ #authView .auth-legal,#authView .auth-copyright{font-size:10px!important}
+}
+
 </style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
