@@ -148,6 +148,70 @@ body{background:linear-gradient(180deg,#f2f8fd,#f7faff 48%,#eef6fc);color:var(--
 .stat .symbol{color:#1388c7}.stat b{color:#183858}.hero{background:linear-gradient(115deg,#087dbb,#20a5dc 55%,#58c4ed)}
 .itemicon,.feature .ficon{background:#e5f4fc;color:#117eb7}
 
+
+/* LOGIN PAGE — full-bleed blurred property photograph, with no colour panel or overlay */
+#authView{
+ position:relative!important;isolation:isolate!important;display:grid!important;place-items:center!important;
+ min-height:100svh!important;min-height:100dvh!important;padding:0!important;overflow-x:hidden!important;
+ background:transparent!important;
+}
+#authView:before{
+ content:"";position:fixed;inset:-18px;z-index:-1;
+ background-image:url("https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2000&q=90");
+ background-position:center center;background-size:cover;background-repeat:no-repeat;
+ filter:blur(9px);transform:scale(1.04);opacity:1;pointer-events:none;
+}
+#authView>.auth{
+ width:100%!important;min-height:100svh!important;min-height:100dvh!important;
+ display:flex!important;flex-direction:column!important;justify-content:space-between!important;align-items:center!important;
+ gap:0!important;padding:calc(env(safe-area-inset-top,0px) + 28px) 28px calc(env(safe-area-inset-bottom,0px) + 22px)!important;
+ border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;
+ backdrop-filter:none!important;-webkit-backdrop-filter:none!important;overflow-y:auto!important;
+}
+#authView .auth-art{
+ width:min(650px,100%)!important;min-height:0!important;height:auto!important;flex:0 0 auto!important;
+ padding:0!important;background:transparent!important;color:#fff!important;
+ display:flex!important;justify-content:flex-start!important;align-items:flex-start!important;
+}
+#authView .auth-art .brand{color:#fff!important;font-size:22px!important;gap:13px!important;text-shadow:0 2px 12px rgba(0,0,0,.45)}
+#authView .auth-art .brand small{color:#fff!important;text-shadow:0 2px 12px rgba(0,0,0,.5)}
+#authView .auth-art .logo{width:58px!important;height:58px!important;border-radius:18px!important}
+#authView .auth-art .logo svg{width:42px!important}
+#authView .auth-art .auth-copy,#authView .auth-art>div:last-child{display:none!important}
+#authView .auth-form{
+ width:min(480px,100%)!important;max-width:480px!important;flex:1 0 auto!important;
+ margin:0 auto!important;padding:clamp(24px,7vh,70px) 0 10px!important;
+ display:flex!important;flex-direction:column!important;justify-content:center!important;
+ background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+ backdrop-filter:none!important;-webkit-backdrop-filter:none!important;overflow:visible!important;
+}
+#authView .auth-form>.brand{display:none!important}
+#authView #loginPanel,#authView #registerPanel,#authView #forgotPanel{width:100%!important;margin:auto 0!important;padding:18px 0!important}
+#authView .auth-form h2{font-size:clamp(32px,5vw,42px)!important;line-height:1.08!important;color:#fff!important;text-shadow:0 2px 16px rgba(0,0,0,.55);margin:12px 0 9px!important}
+#authView .auth-form .eyebrow{color:#fff!important;text-shadow:0 2px 12px rgba(0,0,0,.65);font-size:10px!important;letter-spacing:2px!important}
+#authView .auth-form .lead{color:#fff!important;text-shadow:0 2px 12px rgba(0,0,0,.65);font-size:14px!important;line-height:1.55!important;margin-bottom:24px!important}
+#authView .field{margin-bottom:17px!important}
+#authView .field label{color:#fff!important;font-size:12px!important;text-shadow:0 2px 10px rgba(0,0,0,.65)}
+#authView .field input,#authView .field select,#authView .field textarea{
+ min-height:54px!important;padding:14px 15px!important;background:rgba(255,255,255,.94)!important;
+ color:#182c3d!important;border:1px solid rgba(255,255,255,.9)!important;border-radius:13px!important;font-size:16px!important;
+}
+#authView .checkline{color:#fff!important;font-size:12px!important;text-shadow:0 2px 10px rgba(0,0,0,.65)}
+#authView .link{color:#fff!important;text-decoration:underline!important;text-shadow:0 2px 10px rgba(0,0,0,.65)}
+#authView .btn.primary{min-height:56px!important;border-radius:14px!important;background:#147f91!important;color:#fff!important;box-shadow:none!important;font-size:14px!important}
+#authView .auth-switch{color:#fff!important;font-size:13px!important;text-shadow:0 2px 12px rgba(0,0,0,.7);margin-top:22px!important}
+#authView .auth-switch button{color:#fff!important;text-decoration:underline!important}
+#authView .auth-foot{color:#fff!important;text-shadow:0 2px 12px rgba(0,0,0,.7);font-size:9px!important;margin-top:17px!important}
+#authView .msg{color:#fff!important;text-shadow:0 2px 10px rgba(0,0,0,.7)}
+@media(max-width:650px){
+ #authView>.auth{padding:calc(env(safe-area-inset-top,0px) + 24px) 25px calc(env(safe-area-inset-bottom,0px) + 20px)!important}
+ #authView .auth-form{width:100%!important;max-width:600px!important;padding:20px 0 8px!important}
+ #authView #loginPanel,#authView #registerPanel,#authView #forgotPanel{padding:18px 0!important}
+ #authView .auth-form h2{font-size:34px!important}
+ #authView .auth-form .lead{font-size:14px!important}
+ #authView #registerPanel .row2{grid-template-columns:1fr!important}
+}
+
 </style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
