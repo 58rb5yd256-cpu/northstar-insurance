@@ -195,7 +195,7 @@ $('registerForm').onsubmit=async e=>{
  $('regMsg').textContent='Creating your secure Northstar account…';
  let signupResult;
  try{
-  signupResult=await supabaseClient.auth.signUp({email:profile.email,password:pass,options:{data:{first_name:profile.first,last_name:profile.last,phone:profile.phone,address:profile.address}}});
+  signupResult=await supabaseClient.auth.signUp({email:profile.email,password:pass,options:{emailRedirectTo:window.location.origin+window.location.pathname,data:{first_name:profile.first,last_name:profile.last,phone:profile.phone,address:profile.address}}});
  }catch(err){
   console.error('Northstar registration connection error:',err);
   $('regMsg').textContent='We could not reach the account service. Check your connection and try again. If the issue continues, contact support.';
