@@ -507,6 +507,17 @@ body{background:linear-gradient(180deg,#f2f8fd,#f7faff 48%,#eef6fc);color:var(--
  #authView .auth-foot{margin-top:8px!important}
 }
 
+
+/* Requested login sequence and readable separation */
+@media(max-width:650px){
+ #authView .auth-divider{margin:14px 0 10px!important}
+ #authView .faceid-button{margin:0!important}
+ #authView .auth-switch{margin:14px 0 0!important}
+ #authView .auth-assurance{margin:13px 0 0!important;line-height:1.45!important;text-align:center!important}
+ #authView .auth-legal{margin:5px 0 0!important;line-height:1.45!important;text-align:center!important}
+ #authView .auth-foot{margin:12px 0 0!important;padding:9px 0 0!important;text-align:center!important}
+}
+
 </style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
@@ -528,11 +539,11 @@ body{background:linear-gradient(180deg,#f2f8fd,#f7faff 48%,#eef6fc);color:var(--
       <button class="btn primary full" type="submit">Sign in securely →</button>
      </form>
      <div class="msg" id="authMsg" aria-live="polite"></div>
-     <div class="auth-assurance">Your information is protected with secure account access.</div>
-     <div class="auth-legal">By continuing, you agree to the Northstar Terms of Service and Privacy Notice.</div>
      <div class="auth-divider"><span>OR CONTINUE WITH</span></div>
      <button type="button" class="faceid-button" id="faceIdBtn"><span class="faceid-symbol">⌗</span><span>Sign in with Face ID</span></button>
      <div class="auth-switch">New to Northstar? <button id="showRegister">Create an account</button></div>
+     <div class="auth-assurance">Your information is protected with secure account access.</div>
+     <div class="auth-legal">By continuing, you agree to the Northstar Terms of Service and Privacy Notice.</div>
      <div class="auth-foot"><p class="auth-copyright">© 2026 Northstar Insurance Group</p></div>
    </div>
    <div id="registerPanel" class="hidden">
