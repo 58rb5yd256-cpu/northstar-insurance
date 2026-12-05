@@ -1,0 +1,123 @@
+# Northstar: completion report
+## Changed
+- Sign-out clears memory and page; records are keyed per account.
+- User input is escaped.
+- Totals are calculated: 7 active policies, $235,200 a year. The life policy is excluded while under review.
+- Open claims excludes closed and withdrawn claims; descriptions are kept.
+- Death notifications are saved. Profile changes persist.
+- Documents have real line breaks and an Academic Simulation line.
+- Password reset and change screens added. Remember me controls where the session is stored.
+- Two-factor shows "Not set up". Face ID button removed from sign-in.
+- Claim attachments are stored on the device. Sharing exports a file and keeps a log.
+- Estate access is a seven-stage checklist with no approval state and no identity uploads.
+- Removed: estate bank record, premiums-paid history, government credits, registration prefills and date of birth, the unused payment pop-up.
+- Added: Help & support, delete-my-records, terms/privacy/About before sign-in, Academic Simulation tag.
+- Pinch zoom re-enabled; desktop dashboard layout and phone-only tab bar fixed.
+- Many screens were rewritten with simpler markup (lists instead of tables and some cards). Compare them with your original.
+## Screens
+Sign in, register, reset, dashboard, policies, explore, product detail, quotes, claims, payments, beneficiaries, legacy and estate, documents, sharing, notifications, profile, more, support, about.
+## Not done or needs an external service
+Live Supabase was NOT tested (a stand-in was used). The reset email link, registration confirmation, real iPhone Safari, the GitHub Pages deployment and remote photos were not tested. Face ID, two-factor, payments, claim submission, verification, remote sharing and staffed support are unavailable.
+Research was limited: only one insurer page was read in full (https://aflac.com/resources/life-insurance/how-to-file-a-life-insurance-claim.aspx), covering claim form, death certificate, identity and review steps. Other design choices are professional judgement.
+## Deploy
+See README.md.
+## Test results (Chromium, 390x844 and 1366x800)
+- PASS iphone sign-in tag visible
+- PASS iphone bad password message
+- PASS iphone terms open before sign-in
+- PASS iphone dashboard totals
+- PASS iphone header tag visible
+- PASS iphone home renders, no sideways scroll [0, 0]
+- PASS iphone policies renders, no sideways scroll [0, 0]
+- PASS iphone products renders, no sideways scroll [0, 0]
+- PASS iphone claims renders, no sideways scroll [0, 0]
+- PASS iphone more renders, no sideways scroll [0, 0]
+- PASS iphone payments renders, no sideways scroll [0, 0]
+- PASS iphone beneficiaries renders, no sideways scroll [0, 0]
+- PASS iphone legacy renders, no sideways scroll [0, 0]
+- PASS iphone documents renders, no sideways scroll [0, 0]
+- PASS iphone sharing renders, no sideways scroll [0, 0]
+- PASS iphone notifications renders, no sideways scroll [0, 0]
+- PASS iphone profile renders, no sideways scroll [0, 0]
+- PASS iphone quotes renders, no sideways scroll [0, 0]
+- PASS iphone support renders, no sideways scroll [0, 0]
+- PASS iphone about renders, no sideways scroll [0, 0]
+- PASS iphone tab bar only on phone
+- PASS iphone nav policies
+- PASS iphone nav products
+- PASS iphone nav claims
+- PASS iphone nav more
+- PASS iphone nav home
+- PASS iphone back button
+- PASS iphone claim validation
+- PASS iphone description kept, input escaped
+- PASS iphone attachment saved
+- PASS iphone attachment download
+- PASS iphone open claim count excludes withdrawn
+- PASS iphone over 100% blocked
+- PASS iphone beneficiary edit
+- PASS iphone death notification saved
+- PASS iphone estate ends without approval
+- PASS iphone simulated payment
+- PASS iphone document labelled with real line breaks
+- PASS iphone document search empty state
+- PASS iphone share log revoke
+- PASS iphone quote saved
+- PASS iphone mark all read
+- PASS iphone password change calls service
+- PASS iphone profile persists after reload
+- PASS iphone claims persist after reload
+- PASS iphone sign-out clears page
+- PASS iphone no data leak to next account
+- PASS iphone reset request
+- PASS desktop sign-in tag visible
+- PASS desktop bad password message
+- PASS desktop terms open before sign-in
+- PASS desktop dashboard totals
+- PASS desktop header tag visible
+- PASS desktop home renders, no sideways scroll [0, 0]
+- PASS desktop policies renders, no sideways scroll [0, 0]
+- PASS desktop products renders, no sideways scroll [0, 0]
+- PASS desktop claims renders, no sideways scroll [0, 0]
+- PASS desktop more renders, no sideways scroll [0, 0]
+- PASS desktop payments renders, no sideways scroll [0, 0]
+- PASS desktop beneficiaries renders, no sideways scroll [0, 0]
+- PASS desktop legacy renders, no sideways scroll [0, 0]
+- PASS desktop documents renders, no sideways scroll [0, 0]
+- PASS desktop sharing renders, no sideways scroll [0, 0]
+- PASS desktop notifications renders, no sideways scroll [0, 0]
+- PASS desktop profile renders, no sideways scroll [0, 0]
+- PASS desktop quotes renders, no sideways scroll [0, 0]
+- PASS desktop support renders, no sideways scroll [0, 0]
+- PASS desktop about renders, no sideways scroll [0, 0]
+- PASS desktop tab bar only on phone
+- PASS desktop nav policies
+- PASS desktop nav products
+- PASS desktop nav claims
+- PASS desktop nav more
+- PASS desktop nav legacy
+- PASS desktop nav profile
+- PASS desktop nav home
+- PASS desktop back button
+- PASS desktop claim validation
+- PASS desktop description kept, input escaped
+- PASS desktop attachment saved
+- PASS desktop attachment download
+- PASS desktop open claim count excludes withdrawn
+- PASS desktop over 100% blocked
+- PASS desktop beneficiary edit
+- PASS desktop death notification saved
+- PASS desktop estate ends without approval
+- PASS desktop simulated payment
+- PASS desktop document labelled with real line breaks
+- PASS desktop document search empty state
+- PASS desktop share log revoke
+- PASS desktop quote saved
+- PASS desktop mark all read
+- PASS desktop password change calls service
+- PASS desktop profile persists after reload
+- PASS desktop claims persist after reload
+- PASS desktop sign-out clears page
+- PASS desktop no data leak to next account
+- PASS desktop reset request
+- 98 of 98 passed; page errors: []
