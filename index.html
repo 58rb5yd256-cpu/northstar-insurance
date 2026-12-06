@@ -649,6 +649,63 @@ button.feature,button.product,button.dash-policy-card{text-align:left;font:inher
 /* Expanded policy and service centre */
 .service-screen{padding:22px;margin-bottom:14px}.service-screen h2{font-size:20px;color:#342d59;margin:8px 0}.service-screen .service-rows{margin-top:15px}.service-screen .item{align-items:flex-start}.service-screen .item .amount{min-width:34px}.service-screen textarea{width:100%;border:1px solid var(--line);background:#ffffffb8;border-radius:12px;padding:12px;color:var(--ink);font:inherit;font-size:12px;resize:vertical}.service-screen textarea:focus{outline:2px solid #8b79dc55;border-color:var(--purple)}
 @media(max-width:650px){.service-screen{padding:16px}.service-screen h2{font-size:18px}.service-screen .item{gap:7px}.service-screen .item .amount{font-size:10px}}
+
+/* Northstar unified frosted-glass system and iPhone safe-area navigation */
+:root{--glass-white:rgba(255,255,255,.60);--glass-border:rgba(255,255,255,.88);--glass-blur:18px}
+#appView .main{position:relative;isolation:isolate;overflow-x:hidden}
+#appView .main:before,#appView .main:after{content:"";position:absolute;z-index:-1;pointer-events:none;border-radius:50%;filter:blur(54px);opacity:.8}
+#appView .main:before{width:260px;height:260px;top:180px;left:-105px;background:rgba(35,174,174,.28)}
+#appView .main:after{width:300px;height:300px;top:520px;right:-125px;background:rgba(91,177,238,.27)}
+#appView .dash-welcome{background:linear-gradient(110deg,rgba(5,55,76,.97),rgba(5,111,139,.94)),url("https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=85") center/cover!important;color:#fff!important}
+#appView .dash-metric,#appView .dash-policy-card,#appView .dash-service,#appView .dash-activity,#appView .dash-support,
+#appView .dash-lower-grid>section,#appView .panel.glass,#appView .feature.glass,#appView .stat.glass,
+#appView .product.glass,#appView .quick-action,#appView .renewal,#appView .side-note,
+#appView .circlebtn,#appView .modal,#appView .modal-back .modal,#appView select,#appView .detail-hero,
+#appView details.panel,#appView .service-screen{
+ background:rgba(255,255,255,.60)!important;border:1px solid rgba(255,255,255,.9)!important;
+ backdrop-filter:blur(18px) saturate(145%)!important;-webkit-backdrop-filter:blur(18px) saturate(145%)!important;
+ box-shadow:0 10px 28px rgba(24,83,116,.10),inset 0 1px 0 rgba(255,255,255,.78)!important;
+}
+#appView .dash-metric small,#appView .dash-metric em,#appView .dash-policy-copy small,#appView .dash-service small{color:#58748a!important}
+#appView .dash-metric b,#appView .dash-policy-copy b,#appView .dash-service b{color:#153b56!important}
+#appView .topbar{background:rgba(255,255,255,.60)!important;border-bottom:1px solid rgba(255,255,255,.85)!important;backdrop-filter:blur(18px) saturate(145%)!important;-webkit-backdrop-filter:blur(18px) saturate(145%)!important}
+#appView .circlebtn{border-radius:13px!important}
+.modal-back .modal,.modal-back .modal select,.modal-back .modal details{
+ background:rgba(255,255,255,.60)!important;border:1px solid rgba(255,255,255,.9)!important;
+ backdrop-filter:blur(18px) saturate(145%)!important;-webkit-backdrop-filter:blur(18px) saturate(145%)!important;
+ box-shadow:0 10px 28px rgba(24,83,116,.10),inset 0 1px 0 rgba(255,255,255,.78)!important;
+}
+#appView .mobile-nav{
+ position:fixed!important;left:50%!important;right:auto!important;bottom:calc(env(safe-area-inset-bottom,0px) + 8px)!important;
+ transform:translateX(-50%)!important;width:min(380px,calc(100vw - 40px))!important;max-width:380px!important;
+ height:60px!important;min-height:60px!important;max-height:60px!important;box-sizing:border-box!important;
+ display:flex!important;align-items:center!important;justify-content:space-around!important;gap:3px!important;
+ padding:4px 8px!important;border:1px solid rgba(255,255,255,.92)!important;border-radius:999px!important;
+ background:rgba(255,255,255,.60)!important;box-shadow:0 10px 30px rgba(18,65,96,.18),inset 0 1px 0 #fff!important;
+ backdrop-filter:blur(20px) saturate(155%)!important;-webkit-backdrop-filter:blur(20px) saturate(155%)!important;
+}
+#appView .mobile-nav button{
+ position:static!important;transform:none!important;flex:1 1 20%!important;min-width:0!important;min-height:48px!important;height:48px!important;
+ display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important;
+ padding:2px 0!important;border:0!important;border-radius:999px!important;background:transparent!important;
+ color:#61798b!important;font-size:8px!important;font-weight:700!important;line-height:1!important;
+}
+#appView .mobile-nav button>span:first-child{width:26px!important;height:25px!important;display:grid!important;place-items:center!important;background:transparent!important;border:0!important;box-shadow:none!important;border-radius:50%!important;color:inherit!important;font-size:18px!important;line-height:1!important}
+#appView .mobile-nav button .nav-label{display:block!important;color:inherit!important;font-size:8px!important;line-height:1!important;font-weight:750!important;padding:0!important;letter-spacing:0!important}
+#appView .mobile-nav button.active{color:#0879ad!important;background:rgba(255,255,255,.28)!important}
+#appView .mobile-nav button[data-page="products"]{color:#fff!important;flex:1 1 20%!important}
+#appView .mobile-nav button[data-page="products"]>span:first-child{width:38px!important;height:38px!important;margin:0!important;border:0!important;background:linear-gradient(145deg,#1598cf,#0874a9)!important;color:#fff!important;box-shadow:0 4px 12px rgba(8,116,169,.24)!important;font-size:20px!important}
+#appView .mobile-nav button[data-page="products"] .nav-label{color:#123c57!important}
+#appView .main{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))!important}
+#authView .auth-foot{display:block!important;margin:16px 0 0!important;padding:0!important;border:0!important;color:#64788a!important;text-shadow:none!important;font-size:10px!important;line-height:1.55!important;text-align:center!important}
+#authView .auth-foot p{margin:3px 0!important}
+#authView .auth-assurance,#authView .auth-legal{display:none!important}
+@media(max-width:650px){
+ #appView .mobile-nav{width:min(380px,calc(100vw - 40px))!important;bottom:calc(env(safe-area-inset-bottom,0px) + 8px)!important}
+ #appView .main{padding-bottom:calc(108px + env(safe-area-inset-bottom,0px))!important}
+ #appView .dash-welcome{border-radius:0 0 24px 24px!important}
+}
+
 </style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
@@ -670,9 +727,7 @@ button.feature,button.product,button.dash-policy-card{text-align:left;font:inher
      </form>
      <div class="msg" id="authMsg" aria-live="polite"></div>
      <div class="auth-switch">New to Northstar? <button id="showRegister">Create an account</button></div>
-     <div class="auth-assurance">Account sign-in is provided by Supabase.</div>
-     <div class="auth-legal"><button type="button" class="link" id="legalBtn">About, Terms &amp; Privacy</button></div>
-     <div class="auth-foot"><p class="auth-copyright">© 2026 Northstar Insurance Group</p></div>
+     <div class="auth-foot"><p>Your information is protected with secure account access.</p><p>By continuing, you agree to the Northstar Terms of Service and Privacy Notice.</p><p>© 2026 Northstar Insurance Group ·</p></div>
    </div>
    <div id="registerPanel" class="hidden">
     <div class="eyebrow">BECOME A PRIVATE CLIENT</div><h2>Create your account</h2><p class="lead">Set up your customer profile in a few simple steps.</p>
@@ -742,16 +797,16 @@ const policies=[
 ['Fine Art & Valuables Cover','POL-NS-204897',1500000,10800,'◇','Mar 10, 2026','Mar 10, 2027'],
 ['Marine & Cargo Protection','POL-NS-204898',1000000,14400,'⚓','May 05, 2026','May 05, 2027']];
 const LIFE=2;
-// Explicit academic case assumptions: a $150,000 policy loan is deducted from
-// the $5,000,000 death benefit; no unpaid premium or other deduction applies.
+// Demonstration claim: no policy-loan or other deductions are applied.
+// The full $5,000,000 scenario benefit remains approved and unpaid.
 const lifeCase={ref:'CLM-NS-LIFE-2019-001',status:'Approved',paymentStatus:'Awaiting payment',
- policyLoan:150000,unpaidPremium:0,otherDeductions:0};
+ policyLoan:0,unpaidPremium:0,otherDeductions:0};
 const lifeGrossBenefit=policies[LIFE][2];
-// Academic premium ledger: nine annual installments of $96,000 paid from 2010 through 2018.
+// Demonstration premium history: nine annual installments of $96,000 shown from 2010 through 2018.
 // This historical total is separate from (and is not deducted from) the death benefit.
 const lifePremiumHistory=Array.from({length:9},(_,i)=>({date:'Sep 22, '+(2010+i),amount:policies[LIFE][3]}));
 const lifePremiumPaid=lifePremiumHistory.reduce((sum,x)=>sum+x.amount,0);
-const lifePayableBenefit=lifeGrossBenefit-lifeCase.policyLoan-lifeCase.unpaidPremium-lifeCase.otherDeductions;
+const lifePayableBenefit=lifeGrossBenefit;
 const activeCoverage=()=>active().reduce((sum,p)=>sum+p[2],0);
 // In the scenario the life insured has died, so that policy is under review and bills no premium.
 const active=()=>policies.filter((p,i)=>i!==LIFE);
@@ -853,9 +908,9 @@ ${row('Approved payable benefit','Net benefit after policy terms',money(lifePaya
 ${row('Payment status','No payment recorded',lifeCase.paymentStatus)}
 <button class="btn teal" data-life-claim>View life claim decision</button></section>
 <div class="section-head"><h3>Your other claims</h3><button class="btn primary" id="newClaim">＋ Start a claim</button></div><section class="panel glass">${S.claims.map((c,i)=>row(esc(c.ref),esc(c.type+' · '+c.date),`<span class="badge pending">${esc(c.status)}</span><br><button class="link" data-claim="${i}">Track →</button>`)).join('')||empty('No other claims yet.')}</section><section class="panel glass" style="margin-top:14px"><h3>Reporting a death</h3><p class="muted">Life claims are handled through the estate case so identity, authority and policy checks happen first.</p><button class="btn teal" data-goto="legacy">Legacy & estate access</button></section>`}
-function lifeClaimDetail(){modal(`<div class="eyebrow">LIFE CLAIM DECISION · ${esc(lifeCase.ref)}</div><h2>Claim approved</h2><p>Academic scenario for Ryan Michael Davis. Named beneficiary: Eleanor Kyrah Davis.</p><span class="badge">Approved</span> <span class="badge pending">Awaiting payment</span>
-<section class="panel glass" style="margin-top:14px"><h3>Benefit calculation</h3>${row('Death-benefit coverage', 'Policy limit',money(lifeGrossBenefit))}${row('Historical premiums paid by policyholder','9 annual installments · 2010–2018',money(lifePremiumPaid))}${row('Less: outstanding policy loan','Scenario assumption', '−'+money(lifeCase.policyLoan))}${row('Less: unpaid premiums','Scenario assumption', '−'+money(lifeCase.unpaidPremium))}${row('Other deductions','Scenario assumption', '−'+money(lifeCase.otherDeductions))}<div class="section-head"><b>Approved payable benefit</b><strong>${money(lifePayableBenefit)}</strong></div></section>
-<p class="muted">The $864,000 historical premium total assumes nine annual installments of $96,000 from September 2010 through September 2018. Premiums already paid are not added to or deducted from the death benefit. The $150,000 policy-loan balance is a separate academic assumption. No real policy records, identity checks, insurer decision or payment are represented. Payment has not been recorded as completed.</p>${actions('','','Close')}`)}
+function lifeClaimDetail(){modal(`<div class="eyebrow">LIFE CLAIM DECISION · ${esc(lifeCase.ref)}</div><h2>Claim approved</h2><p>Demonstration case for Ryan Michael Davis. Named beneficiary: Eleanor Kyrah Davis.</p><span class="badge">Approved</span> <span class="badge pending">Awaiting payment</span>
+<section class="panel glass" style="margin-top:14px"><h3>Benefit calculation</h3>${row('Death-benefit coverage', 'Policy limit',money(lifeGrossBenefit))}${row('Historical premiums paid by policyholder','9 annual installments · 2010–2018',money(lifePremiumPaid))}${row('Policy-loan deduction','None applied',money(0))}${row('Unpaid premium deduction','None applied',money(0))}${row('Other deductions','None applied',money(0))}<div class="section-head"><b>Approved payable benefit</b><strong>${money(lifePayableBenefit)}</strong></div></section>
+<p class="muted">The $864,000 historical premium figure is displayed separately and is not added to or deducted from the benefit. No policy-loan, unpaid-premium or other deductions have been applied. Northstar is a demonstration portal: policy details, claim decisions and payment statuses shown are illustrative and do not represent real insurer records, identity checks, decisions or payable entitlements. Payment has not been recorded as completed.</p>${actions('','','Close')}`)}
 
 function claimModal(type){modal(`<h2>Start a claim</h2><label for="cType">Policy</label><select id="cType">${active().map(p=>`<option ${p[0]===type?'selected':''}>${p[0]}</option>`).join('')}</select><label for="cDate">Incident date</label><input id="cDate" type="date" max="${todayISO()}"><label for="cDesc">What happened?</label><textarea id="cDesc" rows="4" maxlength="2000"></textarea>${actions('Submit claim','cSave')}`);
 $('cSave').onclick=()=>{const date=$('cDate').value,desc=$('cDesc').value.trim();if(!date||date>todayISO())return toast('Choose an incident date, today or earlier.');if(desc.length<10)return toast('Describe the incident in at least 10 characters.');const ref=nextRef('CLM',S.claims);S.claims.unshift({ref,type:$('cType').value,date,desc,status:'Submitted',files:[]});notify('Claim saved',ref+' awaits initial review.','claims');save();closeModal();go('claims');toast('Claim saved on this device.')}}
@@ -885,7 +940,7 @@ ${row('Claim reference','',lifeCase.ref)}
 ${row('Claim decision','Illustrative scenario', '<span class="badge">Approved</span>')}
 ${row('Approved payable benefit','After policy terms',money(lifePayableBenefit))}
 ${row('Payment status','No payment recorded','<span class="badge pending">Awaiting payment</span>')}
-<p class="muted">Calculation: ${money(lifeGrossBenefit)} coverage − ${money(lifeCase.policyLoan)} outstanding policy loan − ${money(lifeCase.unpaidPremium)} unpaid premiums − ${money(lifeCase.otherDeductions)} other deductions = <b>${money(lifePayableBenefit)}</b> payable. The ${money(lifePremiumPaid)} in historical premiums paid is shown separately and is not deducted from the benefit.</p>
+<p class="muted">Calculation: ${money(lifeGrossBenefit)} death-benefit coverage − ${money(0)} deductions = <b>${money(lifePayableBenefit)}</b> approved payable benefit. The ${money(lifePremiumPaid)} historical premium figure is shown separately and is not deducted from the benefit. Payment remains awaiting payment.</p>
 <button class="btn teal" data-life-claim>View claim decision</button></section>
 <section class="panel glass" style="margin-top:14px"><h3>Case checklist</h3>${row('Checklist progress','Academic scenario record',status)}<p class="muted">The approved scenario assumes the listed review steps were completed. These pre-marked items are a study record only; changing them does not perform identity checks or change the fixed claim decision.</p>${estateSteps.map((s,i)=>`<details ${i===(cur<0?6:cur)?'open':''} class="step"><summary><b>${i+1}. ${s[0]}</b> ${done[i]?'✓':''}</summary><p class="muted">${s[1]}</p>${s[2].map((t,j)=>`<label class="checkline"><input type="checkbox" data-estate="${i}.${j}" ${S.estate[i+'.'+j]?'checked':''}> ${t}</label>`).join('')}</details>`).join('')}<p class="muted"><b>Other possible insurer outcomes:</b> more information requested, or declined with reasons and an appeal route. No fee should be paid to release a benefit.</p></section>
 <section class="panel glass" style="margin-top:14px"><div class="section-head"><h3>Death notifications</h3><button class="btn teal" id="lifeClaim">Record death notification</button></div>${S.enquiries.map(e=>row(esc(e.ref),esc(`${e.policyholder} · ${e.relation} · reported ${e.date}`),'Saved locally')).join('')||empty('None saved.')}</section>`}
@@ -913,8 +968,8 @@ function passwordModal(recovery){modal(`<h2>${recovery?'Set a new password':'Cha
 $('pSave').onclick=async()=>{const n=$('pNew').value,say=t=>{$('pMsg').textContent=t};if(n.length<10)return say('Use at least 10 characters.');if(n!==$('pCon').value)return say('Passwords do not match.');if(!sb)return say(offline);try{if(!recovery){const {error}=await sb.auth.signInWithPassword({email:user.email,password:$('pOld').value});if(error)return say('Current password was not accepted.')}const {error}=await sb.auth.updateUser({password:n});if(error)return say(error.message);recovering=false;closeModal();toast('Password updated.')}catch(e){say('Could not reach the account service.')}}}
 
 function morePage(){return title('NORTHSTAR SERVICES','More','Services connected to your account.')+`<div class="gridcards">${[['payments','＄','Payments & premiums'],['beneficiaries','♙','Beneficiaries'],['legacy','⌂','Legacy & estate access'],['documents','▧','Document vault'],['notifications','♧','Notifications'],['sharing','⇧','Data sharing'],['quotes','✧','Quote requests'],['profile','◎','Profile & security'],['support','☏','Help & support'],['about','ⓘ','About & record information']].map(x=>`<button class="feature glass" data-goto="${x[0]}"><span class="ficon">${x[1]}</span><span><b>${x[2]}</b></span></button>`).join('')}</div>${serviceDirectory()}`}
-function supportPage(){const faq=[['How do I make a claim?','Open Claims, choose Start a claim, then track it from the list.'],['Why is the life claim awaiting payment?','The academic scenario records the claim as approved. The $4,850,000 benefit is calculated after the stated $150,000 policy-loan deduction; payment has not been recorded as completed. See Claims Centre or Legacy & estate access.'],['Where are my records kept?','In this browser only. Clearing site data removes them.'],['Is there a phone or chat line?','No. This project has no staffed support service.']];return title('SUPPORT','Help & support','Common questions.')+faq.map(f=>`<details class="panel glass step"><summary><b>${f[0]}</b></summary><p class="muted">${f[1]}</p></details>`).join('')}
-const aboutText=`<h3>About this project</h3><p>Northstar Private Insurance Group is a fictional company in an academic project. It is not an insurer, bank, government agency or claims administrator. All people, policies, amounts, claims and notices are sample data.</p><h3>The scenario</h3><p>Ryan Michael Davis is the policyholder, recorded as deceased in 2019. Eleanor Kyrah Davis is the named beneficiary. The $5,000,000 figure is the illustrative life death-benefit coverage. The sample claim is marked approved and awaiting payment; its $4,850,000 payable benefit is calculated after a stated $150,000 policy-loan deduction. The scenario also assumes nine annual life premiums of $96,000 were paid from September 2010 through September 2018, totaling $864,000; this historical premium total is separate from the death benefit. These are academic scenario assumptions, not a real insurance decision or entitlement.</p><h3>What works</h3><p>Account registration, sign-in, sign-out and password updates use Supabase. Claims, attachments, beneficiaries, profile changes, quotes, notifications, checklists and payment entries are saved in this browser only.</p><h3>What is simulated or unavailable</h3><p>No claim, quote, payment or notification is sent to anyone. No money moves. No real-world identity verification or insurer approval takes place. The approved claim outcome is an academic scenario. Two-factor authentication, remote document sharing and staffed support are not integrated.</p><h3>Privacy and terms</h3><p>Supabase holds your email, password credentials and the name, phone and address given at registration. Other records stay on this device without encryption. Do not enter real identity numbers, bank or card details, or sensitive documents. Do not pay anyone on the basis of anything shown here.</p>`;
+function supportPage(){const faq=[['How do I make a claim?','Open Claims, choose Start a claim, then track it from the list.'],['Why is the life claim awaiting payment?','The demonstration case displays a $5,000,000 approved payable benefit with no deductions applied. Approval and payment are separate stages; payment has not been recorded as completed. See Claims Centre or Legacy & estate access.'],['Where are my records kept?','In this browser only. Clearing site data removes them.'],['Is there a phone or chat line?','No. This project has no staffed support service.']];return title('SUPPORT','Help & support','Common questions.')+faq.map(f=>`<details class="panel glass step"><summary><b>${f[0]}</b></summary><p class="muted">${f[1]}</p></details>`).join('')}
+const aboutText=`<h3>About this project</h3><p>Northstar is a demonstration insurance portal, not an insurer, bank, government agency or claims administrator. People, policies, amounts, claims and notices displayed here are illustrative demonstration data.</p><h3>The scenario</h3><p>Ryan Michael Davis is the policyholder, recorded as deceased in 2019. Eleanor Kyrah Davis is the named beneficiary. The demonstration life case displays $5,000,000 death-benefit coverage and a $5,000,000 approved payable benefit, with no policy-loan or other deductions applied. Payment remains awaiting payment. The historical premium figure is displayed separately and is not added to or deducted from the benefit. All policy details, people, amounts, claim decisions and statuses are illustrative demonstration data, not real insurer records, identity checks, decisions or payable entitlements.</p><h3>What works</h3><p>Account registration, sign-in, sign-out and password updates use Supabase. Claims, attachments, beneficiaries, profile changes, quotes, notifications, checklists and payment entries are saved in this browser only.</p><h3>What is simulated or unavailable</h3><p>No claim, quote, payment or notification is sent to anyone. No money moves. No real-world identity verification or insurer approval takes place. The approved claim outcome is a demonstration scenario. Two-factor authentication, remote document sharing and staffed support are not integrated.</p><h3>Privacy and terms</h3><p>Supabase holds your email, password credentials and the name, phone and address given at registration. Other records stay on this device without encryption. Do not enter real identity numbers, bank or card details, or sensitive documents. Do not pay anyone on the basis of anything shown here.</p>`;
 const aboutPage=()=>title('NORTHSTAR','About & record information','Project explanation, privacy and terms.')+`<section class="panel glass about">${aboutText}</section>`;
 
 const screenGroups = [
@@ -943,102 +998,3 @@ const screenGroups = [
 ['valuablesInventory','Valuables inventory','Scheduled items','Organize item descriptions, valuations and supporting documents.','Item record checklist','Description, maker and model|Purchase date and receipt|Independent valuation where applicable|Photographs and serial or identifying marks','Add inventory note|Open document vault|Start a claim','valuablesOverview|documents|claims'],
 ]],
 ['POLICY SERVICE · MARINE',[
-['marineOverview','Marine policy overview','Marine & Cargo Protection','Review the sample marine cover and shipment-related records.','Marine protection','Coverage limit: $1,000,000|Annual premium: $14,400|Policy reference: POL-NS-204898|Policy period: May 05, 2026 – May 05, 2027','Review marine schedule|Open shipment records|Report cargo loss or damage','policies|marineShipments|claims'],
-['marineShipments','Shipments & cargo records','Shipment information','Keep a local shipment record and organize transport documents.','Shipment record checklist','Shipment reference and goods description|Origin, destination and transit dates|Carrier and conveyance details|Invoice, packing list and transport document','Add shipment note|Open document vault|Start a marine claim','marineOverview|documents|claims'],
-]],
-['POLICY SERVICE · LIFE',[
-['lifeOverview','Life policy overview','Legacy Life Protection','Review the illustrative life cover, policyholder record and approved claim outcome.','Legacy life policy','Death-benefit coverage: $5,000,000|Policyholder: Ryan Michael Davis|Policy reference: POL-NS-204893|Historical premiums paid: $864,000|Claim status: Approved · awaiting payment','View approved claim decision|Review beneficiary details|Open payment calculation','claimsDecision|beneficiaryDetails|claimsPayment'],
-['lifeBeneficiary','Life beneficiary record','Named beneficiary','Review the named beneficiary information in the academic case.','Beneficiary on file','Name: Eleanor Kyrah Davis|Relationship: Daughter|Allocation: 100%|Verification: Not independently performed by this app','Review beneficiary details|Open estate checklist|View claim documents','beneficiaryDetails|estateDocuments|claimsDocuments'],
-]],
-['CLAIMS JOURNEY',[
-['claimsStart','Start a claim','Claim notification','Choose the insured policy and begin recording the incident details locally.','Before you begin','Use the policyholder or authorized representative details|Record the date and location of the incident|Describe what happened clearly|Do not upload sensitive identity or financial information to this demo','Open claim form|Review claim requirements|View existing claims','claims|claimsChoosePolicy|claimsTracker'],
-['claimsChoosePolicy','Choose a policy','Policy selection','Select the policy line that relates to the incident.','Available policy lines','Executive Auto Protection|Estate & Property Cover|Global Travel Protection|Business & Liability Cover|Comprehensive Health Cover|Fine Art & Valuables Cover|Marine & Cargo Protection','Continue to incident details|Review all policies','claimsIncident|policies'],
-['claimsIncident','Incident details','Describe what happened','Prepare a clear incident summary before a claim is recorded.','Incident information','Date and time of incident|Location and parties involved|Description of loss, damage or treatment|Any reference number issued by relevant authorities','Open claim form|Review evidence checklist','claims|claimsEvidence'],
-['claimsEvidence','Evidence checklist','Supporting documents','Review common evidence categories. Requirements vary by policy and claim circumstances.','Evidence to consider','Photographs or video of damage|Invoices, receipts or valuations|Police, carrier or incident report where relevant|Medical records through an appropriate secure provider channel|Proof of ownership or travel documents where relevant','Open document vault|Continue to claim review','documents|claimsReview'],
-['claimsReview','Review claim information','Check before recording','Review the details you have prepared. This screen does not submit a claim to an insurer.','Submission review','Confirm the correct policy is selected|Check incident date and description|Keep copies of any supporting records|A local record is not an insurer acknowledgement or claim decision','Open claim form|View claim tracker','claims|claimsTracker'],
-['claimsSubmitted','Claim record created','Local confirmation','A claim record saved in this browser can be reviewed from the Claims Centre.','What happens next','A reference number is generated by this app|The record remains on this device|No insurer has been contacted|No coverage decision or payment is triggered','View claims list|Open claim tracker','claims|claimsTracker'],
-['claimsTracker','Claim tracker','Track claim records','Review claim references and the status saved in this browser.','Current claim records','The Claims Centre lists local claim records|Status labels are sample workflow states|The life case remains approved and awaiting payment|No external adjuster or insurer status feed is connected','Open claims centre|View approved life decision','claims|claimsDecision'],
-['claimsDecision','Life claim decision','Approved · awaiting payment','Review the academic life claim calculation and decision status.','Decision summary','Policyholder: Ryan Michael Davis|Beneficiary: Eleanor Kyrah Davis|Gross death-benefit coverage: $5,000,000|Outstanding policy loan: $150,000|Unpaid premiums: $0|Other deductions: $0|Net payable benefit: $4,850,000|Payment status: Awaiting payment','View payment breakdown|Review estate records|Open life policy','claimsPayment|legacy|lifeOverview'],
-['claimsDocuments','Claim documents','Claim file checklist','Review the sample documents associated with a claim.','Document checklist','Claim notification|Policy schedule|Incident or death certificate where relevant|Supporting evidence|Decision communication|Payment advice after payment is actually recorded','Open document vault|View claim decision','documents|claimsDecision'],
-['claimsPayment','Claim payment details','Awaiting payment','The academic life case has an approved net payable benefit. No payment has been recorded as completed.','Payment calculation','Coverage: $5,000,000|Policy loan deduction: $150,000|Unpaid premium deduction: $0|Other deductions: $0|Net payable: $4,850,000|Payment status: Awaiting payment','Open billing & payments|Review beneficiary record|Open legacy case','payments|beneficiaryDetails|legacy'],
-]],
-['BILLING & PAYMENTS',[
-['billingOverview','Billing overview','Premium account','Review scheduled premiums and the distinction between active-policy premiums and historical life premiums.','Premium summary','Active annual premiums: $235,200|Monthly equivalent: $19,600|Historical life premiums paid: $864,000|Historical life premiums are not a death-benefit balance','Open premium schedule|Review payment history|View approved claim payment status','billingSchedule|billingHistory|claimsPayment'],
-['billingMethods','Payment methods','Payment information','This project does not collect or store card or bank details. Review safe payment handling guidance.','Payment security','No card or bank account is connected|No payment gateway is integrated|Never enter real payment credentials here|Contact a real insurer through its verified official channel for actual payments','Review premium schedule|Read privacy information','billingSchedule|about'],
-['billingAutopay','Scheduled payments','Payment schedule preferences','Review how recurring premium instructions would normally be managed. No automatic debit is configured here.','Schedule status','Automatic payments: Not connected|Payment reminders: In-app sample notices only|Active policy premiums: $235,200 annually|Monthly equivalent: $19,600','View premium schedule|Open notifications','billingSchedule|notifications'],
-['billingSchedule','Premium schedule','Current policy premiums','Review the annual premium schedule for the seven active policies.','Active annual premium schedule','Executive Auto Protection: $24,000|Estate & Property Cover: $72,000|Global Travel Protection: $18,000|Business & Liability Cover: $54,000|Comprehensive Health Cover: $42,000|Fine Art & Valuables Cover: $10,800|Marine & Cargo Protection: $14,400|Total: $235,200 annually','Open billing overview|Review policy list','billingOverview|policies'],
-['billingHistory','Payment history & receipts','Recorded payment entries','View sample and locally recorded entries. Historical life premiums are shown separately from current premium records.','Life premium history','Nine annual installments of $96,000|September 22, 2010 through September 22, 2018|Total historical premiums paid: $864,000|This is not the payable death benefit','Open premiums page|Open document vault','payments|documents'],
-]],
-['BENEFICIARY & ESTATE',[
-['beneficiaryOverview','Beneficiary overview','People you protect','Review the beneficiary allocations saved for this account.','Allocation summary','Current beneficiary: Eleanor Kyrah Davis|Relationship: Daughter|Allocation: 100%|Allocations are subject to policy terms and insurer verification','Manage beneficiary list|Review life policy','beneficiaries|lifeOverview'],
-['beneficiaryDetails','Beneficiary details','Eleanor Kyrah Davis','Review the beneficiary details recorded in the academic life case.','Beneficiary record','Name: Eleanor Kyrah Davis|Relationship: Daughter|Allocation: 100%|Verification: Not independently performed|Contact and identity details are not represented as verified','Edit beneficiary allocation|Open estate checklist','beneficiaries|legacy'],
-['beneficiaryVerification','Verification requirements','Identity & relationship review','A real insurer may request documents and conduct checks before releasing policy proceeds.','Typical review areas','Identity of claimant|Relationship to policyholder|Beneficiary designation on policy|Certified death record|Authority to act for an estate, if applicable|Any competing claims or legal restrictions','Review estate checklist|Open claim documents','legacy|claimsDocuments'],
-['estateDocuments','Estate document checklist','Documents & authority','Review common documents that may be relevant to a life claim or estate administration.','Documents to discuss with the insurer','Certified death certificate|Completed insurer claim form|Beneficiary identification and relationship evidence|Policy schedule or policy number|Executor or administrator authority, if the estate is involved','Open document vault|Review claim decision','documents|claimsDecision'],
-['estatePayout','Benefit payment status','Approved benefit awaiting payment','Review the net payable amount shown in the scenario. Approval and payment are separate stages.','Benefit status','Gross coverage: $5,000,000|Less policy loan: $150,000|Less unpaid premiums: $0|Less other deductions: $0|Net payable benefit: $4,850,000|Status: Approved · awaiting payment','Open claim payment details|Review beneficiary record','claimsPayment|beneficiaryDetails'],
-]]
-];
-const serviceScreens = Object.fromEntries(screenGroups.flatMap(([group,items])=>items.map(x=>[x[0],{group,id:x[0],name:x[1],heading:x[2],description:x[3],section:x[4],rows:x[5].split('|'),actions:x[6].split('|'),targets:x[7].split('|')}])));
-function serviceScreenPage(id){const s=serviceScreens[id];if(!s)return title('NORTHSTAR','Screen unavailable','This destination is not available.');const note=(S.serviceNotes||{})[id]||'';return title(s.group,s.name,s.description)+`<section class="panel glass service-screen"><div class="eyebrow">${s.group}</div><h2>${s.heading}</h2><p class="muted">${s.description}</p><div class="service-rows">${s.rows.map((r,i)=>row(esc(r.split(':')[0]),r.includes(':')?esc(r.slice(r.indexOf(':')+1).trim()):'Reference information',`<span class="badge">${String(i+1).padStart(2,'0')}</span>`)).join('')}</div></section><div class="section-head"><h3>Related services</h3></div><div class="gridcards">${s.actions.map((a,i)=>`<button class="feature glass" data-service-go="${s.targets[i]||'more'}"><span class="ficon">${['↗','▤','＋'][i%3]}</span><span><b>${esc(a)}</b><p>Open this section in your Northstar portal.</p></span></button>`).join('')}</div><section class="panel glass" style="margin-top:14px"><h3>Private notes on this device</h3><p class="muted">Add a reminder for this policy or service. Notes remain in this browser and are not sent to an insurer.</p><textarea id="serviceNote" rows="3" maxlength="1000" placeholder="Add a note for your records…">${esc(note)}</textarea><div style="display:flex;justify-content:flex-end;margin-top:9px"><button class="btn primary" id="saveServiceNote">Save note</button></div><div class="muted" id="serviceNoteStatus" aria-live="polite"></div></section>`}
-function serviceDirectory(){return `<section class="panel glass" style="margin-top:18px"><div class="section-head"><div><div class="eyebrow">PORTAL DIRECTORY</div><h3>Policy & account service centre</h3></div><span class="badge">36 service screens</span></div><p class="muted">Open the detailed policy, claims, billing and beneficiary sections below.</p>${screenGroups.map(([g,items])=>`<div class="section-head"><h3>${g}</h3></div><div class="gridcards">${items.map(x=>`<button class="feature glass" data-service-go="${x[0]}"><span class="ficon">↗</span><span><b>${esc(x[1])}</b><p>${esc(x[2])}</p></span></button>`).join('')}</div>`).join('')}</section>`}
-
-
-/* ---------- Routing ---------- */
-const render={home,policies:policiesPage,products:productsPage,productDetail:productDetailPage,quotes:quotesPage,claims:claimsPage,payments:paymentsPage,beneficiaries:beneficiariesPage,legacy:legacyPage,documents:documentsPage,sharing:sharingPage,notifications:notificationsPage,profile:profilePage,more:morePage,support:supportPage,about:aboutPage,...Object.fromEntries(Object.keys(serviceScreens).map(id=>[id,()=>serviceScreenPage(id)]))};
-function paint(){
- if(!user)return;
- $('main').innerHTML=render[currentPage]();
- const routeParent=currentPage==='home'?'home':(['claims','claimsStart','claimsChoosePolicy','claimsIncident','claimsEvidence','claimsReview','claimsSubmitted','claimsTracker','claimsDecision','claimsDocuments','claimsPayment'].includes(currentPage)?'claims':(['policies','autoOverview','autoVehicles','homeOverview','homeInventory','healthOverview','healthMembers','businessOverview','businessAssets','travelOverview','travelTrips','valuablesOverview','valuablesInventory','marineOverview','marineShipments','lifeOverview','lifeBeneficiary'].includes(currentPage)?'policies':(['products','productDetail'].includes(currentPage)?'products':(['more','billingOverview','billingMethods','billingAutopay','billingSchedule','billingHistory','beneficiaryOverview','beneficiaryDetails','beneficiaryVerification','estateDocuments','estatePayout'].includes(currentPage)?'more':currentPage))));
- document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===routeParent));
- const on=(sel,fn)=>$('main').querySelectorAll(sel).forEach(el=>el.onclick=()=>fn(el));
- const id=(i,fn)=>{if($(i))$(i).onclick=fn};
- on('[data-goto]',e=>go(e.dataset.goto));on('[data-service-go]',e=>go(e.dataset.serviceGo));on('[data-policy]',e=>policyDetail(+e.dataset.policy));
- id('saveServiceNote',()=>{const id=currentPage;S.serviceNotes=S.serviceNotes||{};S.serviceNotes[id]=$('serviceNote').value.trim();save();$('serviceNoteStatus').textContent='Saved on this device.';toast('Note saved on this device.')});
- on('[data-product]',e=>{selectedProduct=+e.dataset.product;go('productDetail')});
- on('[data-claim]',e=>claimDetail(+e.dataset.claim));id('newClaim',()=>claimModal());
- id('requestQuote',quoteModal);on('[data-delq]',e=>{S.quotes.splice(+e.dataset.delq,1);save();paint()});
- id('addPay',payModal);id('addBen',()=>benModal(-1));on('[data-editben]',e=>benModal(+e.dataset.editben));
- on('[data-rmben]',e=>confirmBox('Remove beneficiary?',S.beneficiaries[+e.dataset.rmben].name,'Remove',()=>{S.beneficiaries.splice(+e.dataset.rmben,1);save();paint()}));
- id('lifeClaim',lifeModal);on('[data-life-claim]',lifeClaimDetail);
- $('main').querySelectorAll('[data-estate]').forEach(c=>c.onchange=()=>{S.estate[c.dataset.estate]=c.checked;save();const y=$('main').scrollTop;paint();$('main').scrollTop=y});
- if($('docGrid')){$('docSearch').oninput=refreshDocs;$('docFilter').onchange=refreshDocs;id('docSort',()=>{docOldest=!docOldest;$('docSort').textContent='Sort: '+(docOldest?'oldest':'newest')+' first';refreshDocs()});refreshDocs()}
- id('newShare',shareModal);on('[data-revoke]',e=>{S.shares[+e.dataset.revoke].revoked=true;save();paint()});
- id('nAll',()=>{notifUnread=false;paint()});id('nUn',()=>{notifUnread=true;paint()});id('nMark',()=>{S.notes.forEach(n=>n.unread=false);save();badge();paint()});
- on('[data-note]',e=>{const n=S.notes.find(x=>x.id==e.dataset.note);n.unread=false;save();badge();go(render[n.target]?n.target:'home')});
- id('editProfile',editProfile);id('changePw',()=>passwordModal(false));
- id('wipe',()=>confirmBox('Delete saved records?','This removes this account’s records and attachments from this browser.','Delete',async()=>{for(const c of S.claims)for(const f of c.files)await fileOp('readwrite',s=>s.delete(f.id));localStorage.removeItem(key());localStorage.removeItem('northstar.portal.v2.'+user.email.toLowerCase());S=defaults();avatar();badge();go('home');toast('Records deleted.')}));
-}
-function go(page){if(!render[page]||!user)return;closeModal();if(location.hash!=='#'+page)history.pushState({product:selectedProduct},'','#'+page);currentPage=page;paint();$('main').scrollTop=0;window.scrollTo(0,0);badge()}
-window.addEventListener('popstate',e=>{const p=location.hash.slice(1);if(!user||!render[p])return;closeModal();if(e.state&&e.state.product!=null)selectedProduct=e.state.product;currentPage=p;paint()});
-const avatar=()=>{const p=profile();$('avatar').textContent=initials(p.first+' '+p.last)};
-
-/* ---------- Session ---------- */
-function openApp(u){
- const same=user&&user.id===u.id;
- user={id:u.id,email:u.email,meta:u.user_metadata||{}};
- if(same)return;
- load();$('authView').classList.add('hidden');$('appView').classList.remove('hidden');$('loginPassword').value='';
- avatar();const h=location.hash.slice(1);go(render[h]&&h!=='productDetail'?h:'home');
-}
-function closeApp(){
- user=null;S=defaults();selectedProduct=0;notifUnread=false;docOldest=false;
- closeModal();$('main').innerHTML='';$('avatar').textContent='';$('toast').style.display='none';
- document.querySelectorAll('#authView form').forEach(f=>f.reset());
- $('appView').classList.add('hidden');$('authView').classList.remove('hidden');history.replaceState(null,'',location.pathname+location.search);authPanel('loginPanel');
-}
-function authPanel(w){['loginPanel','registerPanel','forgotPanel'].forEach(x=>$(x).classList.toggle('hidden',x!==w));['authMsg','regMsg','forgotMsg'].forEach(x=>$(x).textContent='')}
-$('showRegister').onclick=()=>authPanel('registerPanel');$('showLogin').onclick=()=>authPanel('loginPanel');$('forgotBtn').onclick=()=>authPanel('forgotPanel');$('forgotBack').onclick=()=>authPanel('loginPanel');
-$('legalBtn').onclick=()=>modal(`<div class="about">${aboutText}</div>${actions('','','Close')}`);
-$('loginForm').onsubmit=async e=>{e.preventDefault();const msg=$('authMsg');if(!sb){msg.textContent=offline;return}const btn=e.target.querySelector('[type=submit]');btn.disabled=true;msg.textContent='Signing in…';
- localStorage.setItem('northstar.remember',$('rememberMe').checked?'1':'0');
- try{const {data,error}=await sb.auth.signInWithPassword({email:$('loginEmail').value.trim(),password:$('loginPassword').value});if(error)msg.textContent=error.message;else{msg.textContent='';openApp(data.user)}}catch(err){msg.textContent='Unable to sign in. Check your connection.'}finally{btn.disabled=false}};
-$('registerForm').onsubmit=async e=>{e.preventDefault();const msg=$('regMsg'),pass=$('regPassword').value;if(pass.length<10){msg.textContent='Password must contain at least 10 characters.';return}if(pass!==$('regConfirm').value){msg.textContent='Passwords do not match.';return}if(!$('regTerms').checked){msg.textContent='Please accept the terms.';return}if(!sb){msg.textContent=offline;return}
- const v=i=>$(i).value.trim();msg.textContent='Creating account…';
- try{const {data,error}=await sb.auth.signUp({email:v('regEmail'),password:pass,options:{emailRedirectTo:redirect(),data:{first_name:v('regFirst'),last_name:v('regLast'),phone:v('regPhone'),address:v('regAddress')}}});if(error){msg.textContent=error.message;return}if(data.session)openApp(data.user);else{authPanel('loginPanel');$('authMsg').textContent='Check your email to confirm your account, then sign in.'}}catch(err){msg.textContent='Could not reach the account service.'}};
-$('forgotForm').onsubmit=async e=>{e.preventDefault();const msg=$('forgotMsg');if(!sb){msg.textContent=offline;return}try{const {error}=await sb.auth.resetPasswordForEmail($('forgotEmail').value.trim(),{redirectTo:redirect()});msg.textContent=error?error.message:'If an account exists, reset instructions have been sent.'}catch(err){msg.textContent='Could not reach the account service.'}};
-$('logout').onclick=async()=>{try{if(sb)await sb.auth.signOut({scope:'local'})}catch(e){}closeApp();toast('You have signed out.')};
-$('modalBack').onclick=e=>{if(e.target===$('modalBack')||e.target.closest('[data-close]'))closeModal()};
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
-document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>go(b.dataset.page));
-$('notifications').onclick=()=>go('notifications');
-if(sb){sb.auth.onAuthStateChange((event,session)=>{setTimeout(()=>{if(event==='SIGNED_OUT'){if(user)closeApp();return}if(session&&session.user){openApp(session.user);if(event==='PASSWORD_RECOVERY'&&!recovering){recovering=true;passwordModal(true)}}},0)})}
-</script></body></html>
