@@ -706,6 +706,10 @@ button.feature,button.product,button.dash-policy-card{text-align:left;font:inher
  #appView .dash-welcome{border-radius:0 0 24px 24px!important}
 }
 
+/* Auth panel visibility: override panel-specific display rules when hidden. */
+#authView #loginPanel.hidden,
+#authView #registerPanel.hidden,
+#authView #forgotPanel.hidden{display:none!important}
 </style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
