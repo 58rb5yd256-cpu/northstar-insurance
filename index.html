@@ -1120,6 +1120,80 @@ html,body{width:100%;max-width:100%;margin:0;overscroll-behavior:none}
  #authView .ns-register-form>.ns-btn{min-height:45px!important}
 }
 </style>
+
+<style id="northstar-screen-header-and-layout-fix">
+/* Compact branded header is reserved for every portal screen except Welcome and Sign In. */
+#authView .ns-auth-top{display:none!important;align-items:center!important;gap:11px!important;flex:0 0 auto!important;min-height:76px!important;padding:13px 23px!important;border-bottom:1px solid #e8edf1!important;background:rgba(255,255,255,.97)!important;position:relative!important;z-index:2!important}
+#authView.ns-compact-mode .ns-scene-header{display:none!important}
+#authView.ns-compact-mode .ns-auth-top{display:flex!important}
+#authView.ns-compact-mode .ns-auth-top .ns-brandmark{width:46px!important;height:46px!important;flex:0 0 46px!important;border-radius:14px!important;background:linear-gradient(145deg,#174d70,#0d304c)!important;color:#fff!important;box-shadow:inset 0 2px 4px #ffffff55,0 6px 14px #173d5b30!important}
+#authView.ns-compact-mode .ns-auth-top .ns-brandmark svg{width:31px!important;height:31px!important}
+#authView.ns-compact-mode .ns-auth-top .ns-brandname{font-size:15px!important;font-weight:900!important;letter-spacing:1.3px!important;color:#173d59!important;line-height:1.2!important}
+#authView.ns-compact-mode .ns-auth-top .ns-brandname span{display:block!important;margin-top:4px!important;font-size:7px!important;letter-spacing:1.25px!important;color:#788b9a!important;font-weight:750!important}
+#authView.ns-compact-mode .northstar-auth{width:100%!important;max-width:none!important;height:100dvh!important;min-height:100dvh!important;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;display:flex!important;flex-direction:column!important;overflow:hidden!important;background:#fff!important}
+#authView.ns-compact-mode{padding:0!important;min-height:100dvh!important;height:100dvh!important;overflow:hidden!important;background:#f4f7fa!important}
+#authView.ns-compact-mode .ns-auth-panel{display:flex!important;flex:1 1 auto!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;width:100%!important;max-width:560px!important;min-height:0!important;margin:0 auto!important;padding:25px clamp(20px,5vw,34px) calc(24px + env(safe-area-inset-bottom,0px))!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain!important;background:#fff!important}
+#authView.ns-compact-mode .ns-auth-panel.hidden{display:none!important}
+#authView.ns-compact-mode .ns-auth-panel h1{margin:5px 0 10px!important;font-size:29px!important;line-height:1.14!important;color:#173d59!important;letter-spacing:-.7px!important}
+#authView.ns-compact-mode .ns-auth-panel .ns-intro{margin:0 0 19px!important;color:#687d8c!important;font-size:13px!important;line-height:1.55!important}
+#authView.ns-compact-mode .ns-public-panel{max-width:640px!important}
+#authView.ns-compact-mode .ns-public-panel h1{font-size:27px!important}
+#authView.ns-compact-mode .ns-field{display:flex!important;flex-direction:column!important;gap:7px!important;width:100%!important;min-width:0!important;margin:0 0 15px!important}
+#authView.ns-compact-mode .ns-field label{font-size:11px!important;color:#34546a!important;font-weight:750!important}
+#authView.ns-compact-mode .ns-field input,#authView.ns-compact-mode .ns-field select,#authView.ns-compact-mode .ns-field textarea{display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;height:48px!important;min-height:48px!important;padding:0 13px!important;border:1px solid #d4dfe7!important;border-radius:9px!important;background:#fff!important;color:#173d59!important;font-size:16px!important;box-sizing:border-box!important}
+#authView.ns-compact-mode .ns-field textarea{height:auto!important;min-height:92px!important;padding:11px 13px!important}
+#authView.ns-compact-mode .ns-row2{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;width:100%!important}
+#authView.ns-compact-mode .ns-row2>*{min-width:0!important}
+#authView.ns-compact-mode .ns-btn{width:100%!important;min-height:50px!important;flex-shrink:0!important}
+#authView.ns-compact-mode .ns-register-panel{max-width:560px!important;padding-top:18px!important}
+#authView.ns-compact-mode .ns-register-panel h1{font-size:27px!important}
+#authView.ns-compact-mode .ns-register-panel .ns-intro{margin-bottom:13px!important}
+#authView.ns-compact-mode .ns-register-form .ns-field{margin-bottom:10px!important}
+#authView.ns-compact-mode .ns-register-form .ns-field input{height:44px!important;min-height:44px!important}
+#authView.ns-compact-mode .ns-register-terms{display:flex!important;align-items:flex-start!important;gap:8px!important;margin:6px 0 13px!important;color:#596f80!important;font-size:10px!important;line-height:1.45!important}
+#authView.ns-compact-mode .ns-register-terms input{width:16px!important;height:16px!important;min-height:16px!important;flex:0 0 16px!important;margin:1px 0 0!important}
+#authView.ns-compact-mode .ns-inline-switch{margin-top:15px!important;text-align:center!important;color:#687d8c!important;font-size:11px!important}
+#authView.ns-compact-mode .ns-inline-switch button,#authView.ns-compact-mode .ns-login-create button{border:0!important;background:transparent!important;color:#176f91!important;font-weight:850!important}
+#authView.ns-compact-mode .ns-copyright{margin-top:13px!important;text-align:center!important}
+#authView.ns-compact-mode .ns-public-actions{display:grid!important;gap:11px!important;width:100%!important}
+#authView.ns-compact-mode .ns-public-action{width:100%!important;min-width:0!important}
+#authView.ns-compact-mode .ns-info-note{width:100%!important;box-sizing:border-box!important}
+#authView.ns-compact-mode .ns-login-panel{justify-content:flex-start!important}
+#authView:not(.ns-compact-mode) .ns-login-panel{justify-content:flex-start!important;padding-top:21px!important}
+#authView:not(.ns-compact-mode) .ns-login-panel h1{margin:0 0 20px!important;font-size:29px!important;line-height:1.15!important;color:#173d59!important}
+#authView:not(.ns-compact-mode) .ns-login-panel .ns-login-form{display:flex!important;flex-direction:column!important;gap:0!important;margin:0!important;width:100%!important}
+#authView:not(.ns-compact-mode) .ns-login-panel .ns-field{width:100%!important;margin:0 0 16px!important;min-width:0!important}
+#authView:not(.ns-compact-mode) .ns-login-panel .ns-field input{width:100%!important;min-width:0!important;height:49px!important;min-height:49px!important;padding:0 45px 0 13px!important;border:1px solid #d4dfe7!important;border-radius:9px!important;background:#fff!important;color:#173d59!important;font-size:16px!important;box-sizing:border-box!important}
+#authView .ns-password-wrap{position:relative!important;width:100%!important;min-width:0!important}
+#authView .ns-eye-toggle{position:absolute!important;right:7px!important;top:50%!important;transform:translateY(-50%)!important;width:34px!important;height:34px!important;display:grid!important;place-items:center!important;border:0!important;background:transparent!important;color:#607b8d!important}
+#authView .ns-eye-toggle svg{width:20px!important;height:20px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.7!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+#authView .ns-forgot-link{display:inline-block!important;margin-top:9px!important;text-align:left!important}
+#authView .ns-login-panel .ns-remember{margin:0 0 17px!important}
+#authView .ns-otp-prompt{margin:18px 0 7px!important;text-align:center!important;color:#6b7e8c!important;font-size:12px!important;line-height:1.5!important}
+#authView .ns-send-code{align-self:center!important;font-size:12px!important}
+#authView .ns-login-create{margin-top:18px!important;padding-top:14px!important;border-top:1px solid #e9eef2!important;text-align:center!important;color:#748694!important;font-size:11px!important}
+#authView .ns-access-panel .ns-intro{margin-bottom:25px!important}
+#authView .ns-otp-back{align-self:center!important;margin-top:18px!important}
+@media(max-width:650px){
+ #authView.ns-compact-mode .ns-auth-top{min-height:70px!important;padding:calc(10px + env(safe-area-inset-top,0px)) 19px 10px!important}
+ #authView.ns-compact-mode .ns-auth-top .ns-brandmark{width:42px!important;height:42px!important;flex-basis:42px!important}
+ #authView.ns-compact-mode .ns-auth-top .ns-brandname{font-size:14px!important}
+ #authView.ns-compact-mode .ns-auth-top .ns-brandname span{font-size:6px!important;letter-spacing:1px!important}
+ #authView.ns-compact-mode .ns-auth-panel{padding:21px 22px calc(24px + env(safe-area-inset-bottom,0px))!important}
+ #authView.ns-compact-mode .ns-register-panel{padding-top:13px!important}
+ #authView.ns-compact-mode .ns-register-panel h1{font-size:25px!important;margin-bottom:6px!important}
+ #authView.ns-compact-mode .ns-register-panel .ns-intro{font-size:11px!important;margin-bottom:9px!important}
+ #authView.ns-compact-mode .ns-register-form .ns-field{margin-bottom:7px!important}
+ #authView.ns-compact-mode .ns-register-form .ns-field input{height:40px!important;min-height:40px!important;padding:0 9px!important}
+ #authView.ns-compact-mode .ns-register-form .ns-row2{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+ #authView.ns-compact-mode .ns-register-terms{font-size:9px!important;margin:2px 0 8px!important}
+ #authView.ns-compact-mode .ns-register-form>.ns-btn{min-height:44px!important}
+ #authView:not(.ns-compact-mode) .ns-login-panel{padding:18px 25px calc(23px + env(safe-area-inset-bottom,0px))!important}
+ #authView:not(.ns-compact-mode) .ns-login-panel h1{font-size:28px!important;margin-bottom:18px!important}
+ #authView:not(.ns-compact-mode) .ns-login-panel .ns-field{margin-bottom:14px!important}
+ #authView:not(.ns-compact-mode) .ns-login-panel .ns-field input{height:48px!important;min-height:48px!important}
+}
+</style>
 </head>
 <body>
 <div id="authView" class="auth-wrap">
@@ -1132,6 +1206,10 @@ html,body{width:100%;max-width:100%;margin:0;overscroll-behavior:none}
     <path d="M0 188Q220 135 440 188V225H0Z" fill="#fff"/>
    </svg>
    <div class="ns-logo-medallion"><div class="ns-brandmark" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M24 3.5 41 10v12.2c0 10.8-7.2 18.1-17 22.3C14.2 40.3 7 33 7 22.2V10L24 3.5Z" fill="#173c60" stroke="#c89d4c" stroke-width="2.5"/><path d="m15.5 27 8.5-12 8.5 12L24 22.5 15.5 27Z" fill="#fff"/><path d="m24 19 2.2 4.1 4.5.9-4.5.9L24 30l-2.2-5.1-4.5-.9 4.5-.9Z" fill="#d7b36c"/></svg></div><div class="ns-brandname">NORTHSTAR</div></div>
+  </header>
+  <header class="ns-auth-top" aria-label="Northstar Insurance">
+   <div class="ns-brandmark" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M24 3.5 41 10v12.2c0 10.8-7.2 18.1-17 22.3C14.2 40.3 7 33 7 22.2V10L24 3.5Z" stroke="currentColor" stroke-width="2.5"/><path d="m15.5 27 8.5-12 8.5 12L24 22.5 15.5 27Z" fill="currentColor"/></svg></div>
+   <div class="ns-brandname">NORTHSTAR<span>INSURANCE &amp; FINANCIAL PROTECTION</span></div>
   </header>
   <section id="welcomePanel" class="ns-auth-panel ns-welcome-panel">
    <div class="ns-welcome-content">
@@ -1149,19 +1227,32 @@ html,body{width:100%;max-width:100%;margin:0;overscroll-behavior:none}
     <div class="ns-welcome-cta"><div class="ns-quick-heading">It’s faster if you...</div><button type="button" class="ns-btn ns-btn-primary" id="welcomeSignIn">Sign In</button><div class="ns-inline-switch">Or, <button type="button" id="welcomeCreate">Create an account</button></div></div>
    </div>
   </section>
-  <section id="loginPanel" class="ns-auth-panel hidden">
-   <div class="ns-eyebrow">POLICYHOLDER ACCOUNT</div>
+  <section id="loginPanel" class="ns-auth-panel hidden ns-login-panel">
    <h1 class="ns-login-title">Sign in</h1>
-   <p class="ns-intro ns-login-intro">Sign in to securely access your Northstar account.</p>
    <form id="loginForm" class="ns-login-form">
     <div class="ns-field"><label for="loginEmail">Email address</label><input id="loginEmail" type="email" autocomplete="username" inputmode="email" required></div>
     <div class="ns-field"><label for="loginPassword">Password</label><div class="ns-password-wrap"><input id="loginPassword" type="password" autocomplete="current-password" required><button type="button" class="ns-eye-toggle" id="loginPasswordToggle" aria-label="Show password" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div><button type="button" class="ns-text-link ns-forgot-link" id="forgotBtn">Forgot password?</button></div>
-    <label class="ns-remember"><input id="rememberMe" type="checkbox" checked><span>Remember me on this device</span></label>
-    <button class="ns-btn ns-btn-primary" type="submit">Sign in <span>→</span></button>
+    <label class="ns-remember"><input id="rememberMe" type="checkbox" checked><span>Remember me</span></label>
+    <button class="ns-btn ns-btn-primary" type="submit">Sign In</button>
    </form>
    <div class="msg ns-auth-message" id="authMsg" aria-live="polite"></div>
-   <div class="ns-or"><span>NEW TO NORTHSTAR?</span></div>
-   <button type="button" class="ns-register-link" id="showRegister">Create your online account <span>→</span></button>
+   <div class="ns-otp-prompt">Or, get a one-time use access code<br>sent to your phone</div>
+   <button type="button" class="ns-text-link ns-send-code" id="sendCodeBtn">Send Code</button>
+   <div class="ns-login-create">New to Northstar? <button type="button" id="showRegister">Create an account</button></div>
+  </section>
+  <section id="accessCodePanel" class="ns-auth-panel hidden ns-access-panel">
+   <h1 class="ns-login-title">Access code</h1>
+   <p class="ns-intro">Enter your registered US mobile number to receive a 6-digit sign-in code.</p>
+   <form id="otpPhoneForm">
+    <div class="ns-field"><label for="otpPhone">US mobile phone number</label><input id="otpPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+1 (555) 234-5678" required></div>
+    <button class="ns-btn ns-btn-primary" type="submit">Send 6-Digit Code</button>
+   </form>
+   <form id="otpVerifyForm" class="hidden">
+    <div class="ns-field"><label for="otpToken">6-digit verification code</label><input id="otpToken" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required></div>
+    <button class="ns-btn ns-btn-primary" type="submit">Verify &amp; Sign In</button>
+   </form>
+   <div class="msg ns-auth-message" id="otpMsg" aria-live="polite"></div>
+   <button type="button" class="ns-text-link ns-otp-back" id="otpBackToLogin">Back to Sign In</button>
   </section>
   <section id="registerPanel" class="ns-auth-panel hidden ns-register-panel">
    <div class="ns-eyebrow">BECOME A PRIVATE CLIENT</div>
@@ -1610,16 +1701,18 @@ function closeApp(){
  document.querySelectorAll('#authView form').forEach(f=>f.reset());
  $('appView').classList.add('hidden');$('authView').classList.remove('hidden');history.replaceState({nsAuthPanel:'welcomePanel',nsRegStep:1},'',location.pathname+location.search);authPanel('welcomePanel',false);
 }
-const authPanels=['welcomePanel','loginPanel','registerPanel','forgotPanel','publicIdCardsPanel','publicBillingPanel','publicRoadsidePanel','publicClaimsPanel','publicClaimStartPanel','publicClaimReviewPanel','publicClaimTrackPanel','publicCoveragePanel','publicCoverageDetailPanel','publicPolicyPanel','publicHelpPanel','publicLegalPanel'];
+const authPanels=['welcomePanel','loginPanel','accessCodePanel','registerPanel','forgotPanel','publicIdCardsPanel','publicBillingPanel','publicRoadsidePanel','publicClaimsPanel','publicClaimStartPanel','publicClaimReviewPanel','publicClaimTrackPanel','publicCoveragePanel','publicCoverageDetailPanel','publicPolicyPanel','publicHelpPanel','publicLegalPanel'];
 let regStep=1,guestClaimDraft={},guestCoverageSelected='Auto',guestLegalMode='terms';
 function setRegStep(step){regStep=step;const one=$('regStepOne'),two=$('regStepTwo');if(one&&two){one.classList.toggle('hidden',step!==1);two.classList.toggle('hidden',step!==2);one.querySelectorAll('input').forEach(x=>x.disabled=step!==1);two.querySelectorAll('input').forEach(x=>x.disabled=step!==2);$('regStepLabel').textContent=step+' OF 2';}}
-function authPanel(w,push=true){if(!authPanels.includes(w))return;if(push)history.pushState({nsAuthPanel:w,nsRegStep:1},'',location.href);authPanels.forEach(x=>$(x)?.classList.toggle('hidden',x!==w));['authMsg','regMsg','forgotMsg'].forEach(x=>$(x).textContent='');if(w==='registerPanel')setRegStep(1);else setRegStep(1);}
+function authPanel(w,push=true){if(!authPanels.includes(w))return;if(push)history.pushState({nsAuthPanel:w,nsRegStep:1},'',location.href);authPanels.forEach(x=>$(x)?.classList.toggle('hidden',x!==w));$('authView').classList.toggle('ns-compact-mode',!['welcomePanel','loginPanel'].includes(w));['authMsg','regMsg','forgotMsg','otpMsg'].forEach(x=>$(x).textContent='');if(w==='registerPanel')setRegStep(1);else setRegStep(1);}
 history.replaceState({nsAuthPanel:'welcomePanel',nsRegStep:1},'',location.pathname+location.search);
 $('welcomeSignIn').onclick=()=>authPanel('loginPanel');
 $('welcomeCreate').onclick=()=>authPanel('registerPanel');
 $('showRegister').onclick=()=>authPanel('registerPanel');
 $('showLogin').onclick=()=>authPanel('loginPanel');
 $('forgotBtn').onclick=()=>authPanel('forgotPanel');
+$('sendCodeBtn').onclick=()=>authPanel('accessCodePanel');
+$('otpBackToLogin').onclick=()=>authPanel('loginPanel');
 $('idCardSignIn').onclick=()=>authPanel('loginPanel');$('billSignIn').onclick=()=>authPanel('loginPanel');$('roadsideSignIn').onclick=()=>authPanel('loginPanel');
 $('termsLink').onclick=e=>{e.preventDefault();guestLegalMode='terms';$('guestLegalTitle').textContent='Terms of Use';$('guestLegalCopy').innerHTML='<p>Northstar is a demonstration insurance portal. Use of this experience is for viewing and testing the sample screens and information provided.</p><p>Submitting information in a demonstration form does not create insurance coverage, submit a claim, request a quote or create a binding agreement.</p><p>Do not enter sensitive personal, financial or medical information into demonstration forms.</p>' ;authPanel('publicLegalPanel')};
 $('privacyLink').onclick=e=>{e.preventDefault();guestLegalMode='privacy';$('guestLegalTitle').textContent='Privacy Notice';$('guestLegalCopy').innerHTML='<p>This demonstration portal may store account and sample interaction data in the connected authentication service or in this browser, depending on the feature.</p><p>Public claim-preparation details are held only in the current browser session and are not transmitted to an insurer.</p><p>Do not enter sensitive personal, financial or medical information into demonstration forms.</p>';authPanel('publicLegalPanel')};
@@ -1633,6 +1726,10 @@ $('guestClaimSignIn').onclick=()=>authPanel('loginPanel');
 $('guestClaimStartOver').onclick=()=>authPanel('publicClaimStartPanel');
 $('guestClaimForm').onsubmit=e=>{e.preventDefault();guestClaimDraft={type:$('guestClaimType').value,name:$('guestClaimName').value.trim(),email:$('guestClaimEmail').value.trim(),date:$('guestClaimDate').value,details:$('guestClaimDetails').value.trim()};$('guestClaimReviewSummary').textContent='Claim type: '+guestClaimDraft.type+'\nName: '+guestClaimDraft.name+'\nEmail: '+guestClaimDraft.email+'\nIncident date: '+guestClaimDraft.date+'\nDescription: '+guestClaimDraft.details;authPanel('publicClaimReviewPanel')};
 $('loginPasswordToggle').onclick=()=>{const input=$('loginPassword'),show=input.type==='password';input.type=show?'text':'password';$('loginPasswordToggle').setAttribute('aria-label',show?'Hide password':'Show password');$('loginPasswordToggle').setAttribute('aria-pressed',String(show))};
+let otpPhonePending='';
+$('otpPhoneForm').onsubmit=async e=>{e.preventDefault();const msg=$('otpMsg'),phone=$('otpPhone').value.trim().replace(/[\s()-]/g,'');if(!/^\+[1-9]\d{7,14}$/.test(phone)){msg.textContent='Enter a valid phone number including the country code, for example +1 555 234 5678.';return}if(!sb){msg.textContent=offline;return}const btn=e.target.querySelector('[type=submit]');btn.disabled=true;msg.textContent='Requesting your secure access code…';try{const {error}=await sb.auth.signInWithOtp({phone});if(error){msg.textContent=error.message;return}otpPhonePending=phone;$('otpPhoneForm').classList.add('hidden');$('otpVerifyForm').classList.remove('hidden');msg.textContent='A verification code was requested. Enter the code sent to your phone.'}catch(err){msg.textContent='Could not request a code. Check your connection and try again.'}finally{btn.disabled=false}};
+$('otpVerifyForm').onsubmit=async e=>{e.preventDefault();const msg=$('otpMsg'),token=$('otpToken').value.trim();if(!/^\d{6}$/.test(token)){msg.textContent='Enter the 6-digit code.';return}if(!sb){msg.textContent=offline;return}const btn=e.target.querySelector('[type=submit]');btn.disabled=true;msg.textContent='Verifying your access code…';try{const {data,error}=await sb.auth.verifyOtp({phone:otpPhonePending,token,type:'sms'});if(error){msg.textContent=error.message;return}if(data.user)openApp(data.user)}catch(err){msg.textContent='Could not verify the code. Try again.'}finally{btn.disabled=false}};
+
 $('regTermsLink').onclick=e=>{e.preventDefault();$('termsLink').click()};
 $('regPrivacyLink').onclick=e=>{e.preventDefault();$('privacyLink').click()};
 
