@@ -710,6 +710,30 @@ button.feature,button.product,button.dash-policy-card{text-align:left;font:inher
 #authView #loginPanel.hidden,
 #authView #registerPanel.hidden,
 #authView #forgotPanel.hidden{display:none!important}
+
+/* FINAL AUTH PANEL FIX: hidden panels must override every legacy display rule. */
+#authView .auth-form>#loginPanel.hidden,
+#authView .auth-form>#registerPanel.hidden,
+#authView .auth-form>#forgotPanel.hidden{display:none!important}
+#authView .auth-form>#loginPanel:not(.hidden),
+#authView .auth-form>#registerPanel:not(.hidden),
+#authView .auth-form>#forgotPanel:not(.hidden){display:block!important}
+#authView .auth-back{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ min-height:40px!important;margin:0 0 16px!important;padding:8px 13px!important;
+ border:1px solid #dce8f0!important;border-radius:11px!important;
+ background:#fff!important;color:#147fb7!important;font-size:12px!important;font-weight:800!important;
+ box-shadow:0 4px 12px rgba(25,80,120,.07)!important;
+}
+@media(max-width:650px){
+ #authView .auth-form>#registerPanel:not(.hidden),
+ #authView .auth-form>#forgotPanel:not(.hidden){
+  display:block!important;max-height:none!important;min-height:0!important;
+  overflow:visible!important;padding-bottom:24px!important;
+ }
+ #authView .auth-form{overflow-y:auto!important;-webkit-overflow-scrolling:touch!important}
+ #authView .auth-back{width:100%!important;justify-content:flex-start!important;margin:0 0 18px!important}
+}
 </style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
@@ -734,6 +758,7 @@ button.feature,button.product,button.dash-policy-card{text-align:left;font:inher
      <div class="auth-foot"><p>Your information is protected with secure account access.</p><p>By continuing, you agree to the Northstar Terms of Service and Privacy Notice.</p><p>© 2026 Northstar Insurance Group ·</p></div>
    </div>
    <div id="registerPanel" class="hidden">
+    <button type="button" class="auth-back" data-auth-back>← Back to sign in</button>
     <div class="eyebrow">BECOME A PRIVATE CLIENT</div><h2>Create your account</h2><p class="lead">Set up your customer profile in a few simple steps.</p>
     <form id="registerForm">
      <div class="row2"><div class="field"><label for="regFirst">First name</label><input id="regFirst" autocomplete="given-name" required></div><div class="field"><label for="regLast">Last name</label><input id="regLast" autocomplete="family-name" required></div></div>
@@ -747,6 +772,7 @@ button.feature,button.product,button.dash-policy-card{text-align:left;font:inher
     <div class="msg" id="regMsg"></div><div class="auth-switch">Already registered? <button id="showLogin">Sign in</button></div>
    </div>
    <div id="forgotPanel" class="hidden">
+    <button type="button" class="auth-back" data-auth-back>← Back to sign in</button>
     <div class="eyebrow">ACCOUNT RECOVERY</div><h2>Reset your password</h2><p class="lead">Enter the email address associated with your account.</p>
     <form id="forgotForm"><div class="field"><label for="forgotEmail">Email address</label><input id="forgotEmail" type="email" autocomplete="email" required></div><button class="btn primary full" type="submit">Send recovery instructions</button></form>
     <div class="msg" id="forgotMsg"></div><div class="auth-switch"><button id="forgotBack">Back to sign in</button></div>
@@ -1085,7 +1111,7 @@ function closeApp(){
  $('appView').classList.add('hidden');$('authView').classList.remove('hidden');history.replaceState(null,'',location.pathname+location.search);authPanel('loginPanel');
 }
 function authPanel(w){['loginPanel','registerPanel','forgotPanel'].forEach(x=>$(x).classList.toggle('hidden',x!==w));['authMsg','regMsg','forgotMsg'].forEach(x=>$(x).textContent='')}
-$('showRegister').onclick=()=>authPanel('registerPanel');$('showLogin').onclick=()=>authPanel('loginPanel');$('forgotBtn').onclick=()=>authPanel('forgotPanel');$('forgotBack').onclick=()=>authPanel('loginPanel');
+$('showRegister').onclick=()=>authPanel('registerPanel');$('showLogin').onclick=()=>authPanel('loginPanel');$('forgotBtn').onclick=()=>authPanel('forgotPanel');$('forgotBack').onclick=()=>authPanel('loginPanel');document.querySelectorAll('[data-auth-back]').forEach(b=>b.onclick=()=>authPanel('loginPanel'));
 $('legalBtn').onclick=()=>modal(`<div class="about">${aboutText}</div>${actions('','','Close')}`);
 $('loginForm').onsubmit=async e=>{e.preventDefault();const msg=$('authMsg');if(!sb){msg.textContent=offline;return}const btn=e.target.querySelector('[type=submit]');btn.disabled=true;msg.textContent='Signing in…';
  localStorage.setItem('northstar.remember',$('rememberMe').checked?'1':'0');
