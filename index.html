@@ -1224,7 +1224,7 @@ function closeApp(){
  $('appView').classList.add('hidden');$('authView').classList.remove('hidden');history.replaceState(null,'',location.pathname+location.search);authPanel('welcomePanel');
 }
 function authPanel(w){['welcomePanel','loginPanel','registerPanel','forgotPanel'].forEach(x=>$(x).classList.toggle('hidden',x!==w));['authMsg','regMsg','forgotMsg'].forEach(x=>$(x).textContent='')}
-$('welcomeSignIn').onclick=()=>authPanel('loginPanel');$('welcomeCreate').onclick=()=>authPanel('registerPanel');$('backWelcome').onclick=()=>authPanel('welcomePanel');$('showRegister').onclick=()=>authPanel('registerPanel');$('showLogin').onclick=()=>authPanel('loginPanel');$('forgotBtn').onclick=()=>authPanel('forgotPanel');$('forgotBack').onclick=()=>authPanel('loginPanel');document.querySelectorAll('[data-auth-back]').forEach(b=>b.onclick=()=>authPanel('loginPanel'));
+$('welcomeSignIn').onclick=()=>authPanel('loginPanel');$('welcomeCreate').onclick=()=>authPanel('registerPanel');$('backWelcome').onclick=()=>authPanel('welcomePanel');$('showRegister').onclick=()=>authPanel('registerPanel');$('showLogin').onclick=()=>authPanel('loginPanel');$('forgotBtn').onclick=()=>authPanel('forgotPanel');document.querySelectorAll('[data-auth-back]').forEach(b=>b.onclick=()=>authPanel('loginPanel'));
 $('legalBtn').onclick=()=>modal(`<div class="about">${aboutText}</div>${actions('','','Close')}`);
 $('loginForm').onsubmit=async e=>{e.preventDefault();const msg=$('authMsg');if(!sb){msg.textContent=offline;return}const btn=e.target.querySelector('[type=submit]');btn.disabled=true;msg.textContent='Signing in…';
  localStorage.setItem('northstar.remember',$('rememberMe').checked?'1':'0');
