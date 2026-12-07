@@ -734,51 +734,164 @@ button.feature,button.product,button.dash-policy-card{text-align:left;font:inher
  #authView .auth-form{overflow-y:auto!important;-webkit-overflow-scrolling:touch!important}
  #authView .auth-back{width:100%!important;justify-content:flex-start!important;margin:0 0 18px!important}
 }
+
+/* Northstar US-insurer-style account entry — photo-free, responsive */
+body::before{display:none!important}
+#authView:not(.hidden){position:relative!important;inset:auto!important;display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;min-height:100svh!important;height:auto!important;max-height:none!important;margin:0!important;padding:calc(env(safe-area-inset-top,0px) + 18px) 18px calc(env(safe-area-inset-bottom,0px) + 18px)!important;overflow-x:hidden!important;overflow-y:auto!important;background:#f4f7fa!important}
+#authView .northstar-auth{width:min(100%,460px)!important;min-height:0!important;margin:auto!important;padding:0!important;display:flex!important;flex-direction:column!important;gap:0!important;border:1px solid #e3eaf0!important;border-radius:22px!important;background:#fff!important;box-shadow:0 18px 55px rgba(23,54,78,.09)!important;overflow:hidden!important}
+#authView .ns-auth-top{display:flex!important;align-items:center!important;gap:11px!important;padding:23px 25px 19px!important;border-bottom:1px solid #edf1f4!important;background:#fff!important}
+#authView .ns-brandmark{width:42px!important;height:42px!important;flex:0 0 42px!important;display:grid!important;place-items:center!important;border-radius:13px!important;background:#123d5a!important;color:#fff!important}
+#authView .ns-brandmark svg{width:31px!important;height:31px!important}
+#authView .ns-brandname{font-size:15px!important;font-weight:850!important;letter-spacing:1.25px!important;color:#153d59!important;line-height:1.2!important}
+#authView .ns-brandname span{display:block!important;margin-top:4px!important;font-size:7px!important;letter-spacing:1.35px!important;color:#728596!important;font-weight:750!important}
+#authView .ns-secure{margin-left:auto!important;display:flex!important;align-items:center!important;gap:6px!important;color:#698092!important;font-size:7px!important;font-weight:800!important;letter-spacing:.7px!important;white-space:nowrap!important}
+#authView .ns-secure span{width:6px!important;height:6px!important;border-radius:50%!important;background:#2b9b83!important}
+#authView .ns-auth-panel{display:flex!important;flex-direction:column!important;align-items:stretch!important;padding:27px 30px 23px!important;background:#fff!important}
+#authView .ns-auth-panel.hidden{display:none!important}
+#authView .ns-welcome-symbol{width:112px!important;height:112px!important;margin:4px auto 20px!important;display:grid!important;place-items:center!important}
+#authView .ns-welcome-symbol svg{width:112px!important;height:112px!important}
+#authView .ns-eyebrow{font-size:9px!important;line-height:1.3!important;font-weight:850!important;letter-spacing:1.5px!important;color:#247b88!important}
+#authView .ns-auth-panel h1{margin:9px 0 10px!important;color:#163b56!important;font-size:31px!important;line-height:1.12!important;letter-spacing:-1.05px!important;font-weight:760!important}
+#authView .ns-auth-panel .ns-intro{margin:0!important;color:#657888!important;font-size:13px!important;line-height:1.62!important}
+#authView .ns-welcome-actions{display:grid!important;gap:10px!important;margin:24px 0 22px!important}
+#authView .ns-btn{width:100%!important;min-height:50px!important;padding:13px 16px!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:12px!important;border-radius:9px!important;font-size:13px!important;font-weight:800!important;letter-spacing:.1px!important;transition:background .15s ease,transform .15s ease!important}
+#authView .ns-btn span{font-size:17px!important;font-weight:500!important}
+#authView .ns-btn-primary{border:1px solid #124b70!important;background:#124b70!important;color:#fff!important;box-shadow:0 5px 12px rgba(18,75,112,.12)!important}
+#authView .ns-btn-primary:active{background:#0c3855!important;transform:translateY(1px)!important}
+#authView .ns-btn-secondary{border:1px solid #cbd8e1!important;background:#fff!important;color:#174d6c!important}
+#authView .ns-feature-row{display:grid!important;grid-template-columns:repeat(3,1fr)!important;border-top:1px solid #e9eff3!important;border-bottom:1px solid #e9eff3!important;padding:15px 0!important}
+#authView .ns-feature-row>div{display:flex!important;align-items:center!important;gap:8px!important;padding:0 9px!important;border-right:1px solid #e9eff3!important}
+#authView .ns-feature-row>div:first-child{padding-left:0!important}
+#authView .ns-feature-row>div:last-child{border:0!important;padding-right:0!important}
+#authView .ns-feature-row b{color:#25858b!important;font-size:10px!important}
+#authView .ns-feature-row span{color:#657888!important;font-size:9px!important;line-height:1.4!important}
+#authView .ns-auth-bottom{display:flex!important;flex-direction:column!important;gap:4px!important;margin-top:18px!important;color:#61788a!important;font-size:10px!important;line-height:1.4!important}
+#authView .ns-help-copy{color:#8a9aa6!important}
+#authView .ns-back{align-self:flex-start!important;display:inline-flex!important;align-items:center!important;gap:7px!important;margin:0 0 22px!important;padding:4px 0!important;border:0!important;background:transparent!important;color:#286c8b!important;font-size:11px!important;font-weight:800!important}
+#authView .ns-login-title{font-size:32px!important;margin-top:8px!important}
+#authView .ns-login-intro{margin-bottom:20px!important}
+#authView .ns-login-form{display:flex!important;flex-direction:column!important;gap:0!important;margin-top:20px!important}
+#authView .ns-field{display:flex!important;flex-direction:column!important;gap:7px!important;margin:0 0 16px!important}
+#authView .ns-field label{display:block!important;color:#314e63!important;font-size:11px!important;font-weight:750!important}
+#authView .ns-field input{width:100%!important;min-width:0!important;height:49px!important;padding:0 13px!important;border:1px solid #cfdbe3!important;border-radius:8px!important;background:#fff!important;color:#183c55!important;font-size:15px!important;outline:none!important;box-shadow:none!important}
+#authView .ns-field input:focus{border-color:#247c9d!important;box-shadow:0 0 0 3px rgba(36,124,157,.12)!important}
+#authView .ns-field input::placeholder{color:#a0adb7!important}
+#authView .ns-label-row{display:flex!important;justify-content:space-between!important;align-items:center!important}
+#authView .ns-text-link{border:0!important;padding:0!important;background:transparent!important;color:#176f91!important;font-size:10px!important;font-weight:800!important}
+#authView .ns-remember{display:flex!important;align-items:center!important;gap:9px!important;margin:0 0 18px!important;color:#536d7e!important;font-size:11px!important;line-height:1.45!important}
+#authView .ns-remember input{width:16px!important;height:16px!important;margin:0!important;accent-color:#155579!important}
+#authView .ns-auth-message{min-height:16px!important;margin:7px 0 0!important;font-size:11px!important}
+#authView .ns-or{display:flex!important;align-items:center!important;gap:10px!important;margin:18px 0 12px!important;color:#8a9aa6!important;font-size:8px!important;font-weight:850!important;letter-spacing:1.1px!important}
+#authView .ns-or:before,#authView .ns-or:after{content:""!important;height:1px!important;flex:1!important;background:#e8eef2!important}
+#authView .ns-register-link{display:flex!important;align-items:center!important;justify-content:space-between!important;width:100%!important;padding:0!important;border:0!important;background:transparent!important;color:#176f91!important;font-size:12px!important;font-weight:800!important;text-align:left!important}
+#authView .ns-security-note{display:flex!important;align-items:flex-start!important;gap:9px!important;margin:18px 0 12px!important;padding:11px 12px!important;border:1px solid #e5edf1!important;border-radius:8px!important;background:#f7fafc!important;color:#6c7f8d!important;font-size:9px!important;line-height:1.5!important}
+#authView .ns-security-note b{color:#36586c!important}
+#authView .ns-lock{color:#247b88!important;font-size:16px!important;line-height:1!important}
+#authView .ns-legal{margin:0!important;color:#81909b!important;font-size:8px!important;line-height:1.55!important;text-align:center!important}
+#authView .ns-legal a{color:#26718e!important;text-decoration:underline!important}
+#authView .ns-copyright{margin:17px 0 0!important;color:#98a5ae!important;font-size:8px!important;line-height:1.4!important;text-align:center!important}
+#authView .ns-auth-panel form .row2{display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important}
+#authView .ns-auth-panel form .btn{width:100%!important}
+@media(max-width:650px){
+ #authView:not(.hidden){align-items:flex-start!important;justify-content:center!important;padding:calc(env(safe-area-inset-top,0px) + 10px) 12px calc(env(safe-area-inset-bottom,0px) + 10px)!important;background:#f4f7fa!important}
+ #authView .northstar-auth{width:100%!important;max-width:430px!important;border-radius:17px!important}
+ #authView .ns-auth-top{padding:17px 18px 14px!important}
+ #authView .ns-brandmark{width:38px!important;height:38px!important;flex-basis:38px!important}
+ #authView .ns-brandname{font-size:13px!important}
+ #authView .ns-brandname span{font-size:6px!important;letter-spacing:1px!important}
+ #authView .ns-secure{font-size:6px!important;letter-spacing:.4px!important}
+ #authView .ns-auth-panel{padding:22px 21px 19px!important}
+ #authView .ns-welcome-symbol{width:92px!important;height:92px!important;margin:0 auto 16px!important}
+ #authView .ns-welcome-symbol svg{width:92px!important;height:92px!important}
+ #authView .ns-auth-panel h1{font-size:29px!important}
+ #authView .ns-auth-panel .ns-intro{font-size:12px!important;line-height:1.55!important}
+ #authView .ns-welcome-actions{margin:20px 0 18px!important;gap:9px!important}
+ #authView .ns-btn{min-height:48px!important;font-size:12px!important}
+ #authView .ns-feature-row{padding:12px 0!important}
+ #authView .ns-feature-row>div{gap:6px!important;padding:0 6px!important}
+ #authView .ns-feature-row span{font-size:8px!important}
+ #authView .ns-auth-bottom{margin-top:14px!important;font-size:9px!important}
+ #authView .ns-back{margin-bottom:17px!important}
+ #authView .ns-login-title{font-size:30px!important}
+ #authView .ns-login-intro{margin-bottom:10px!important}
+ #authView .ns-login-form{margin-top:16px!important}
+ #authView .ns-field{margin-bottom:13px!important}
+ #authView .ns-field input{height:48px!important;font-size:16px!important}
+ #authView .ns-remember{margin-bottom:15px!important}
+ #authView .ns-or{margin:15px 0 11px!important}
+ #authView .ns-security-note{margin:15px 0 10px!important}
+ #authView .ns-copyright{margin-top:13px!important}
+ #authView .ns-auth-panel:has(#registerForm),#authView .ns-auth-panel:has(#forgotForm){max-height:calc(100svh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 20px)!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch!important}
+}
+@media(max-width:380px){
+ #authView .ns-auth-top{gap:8px!important;padding-left:14px!important;padding-right:14px!important}
+ #authView .ns-secure{display:none!important}
+ #authView .ns-auth-panel{padding-left:17px!important;padding-right:17px!important}
+ #authView .ns-auth-panel h1{font-size:26px!important}
+ #authView .ns-feature-row span{font-size:7px!important}
+}
+
 </style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
 <div id="authView" class="auth-wrap">
- <div class="auth glass">
-  <section class="auth-art">
-   <div class="brand"><div class="logo"><svg viewBox="0 0 40 40" fill="none"><path d="M20 3 34 9v10c0 9-6 15-14 18C12 34 6 28 6 19V9L20 3Z" stroke="#f0d99e" stroke-width="3.8"/><path d="m12 23 8-10 8 10-8-4.5L12 23Z" fill="white"/></svg></div><div>NORTHSTAR<small>PRIVATE INSURANCE GROUP</small></div></div>
-   <div class="auth-copy"><div class="eyebrow">PRIVATE CLIENT PROTECTION</div><h1>Confidence for what matters most.</h1><p>Thoughtful protection for your family, property, health and everything you have worked to build.</p></div>
-   <div style="font-size:10px;color:#ffffffc9;border-top:1px solid #ffffff55;padding-top:15px">✦ Personalised protection &nbsp;&nbsp; ✦ One secure portfolio</div>
+ <main class="northstar-auth" aria-label="Northstar account access">
+  <div class="ns-auth-top">
+   <div class="ns-brandmark" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M24 3.5 41 10v12.2c0 10.8-7.2 18.1-17 22.3C14.2 40.3 7 33 7 22.2V10L24 3.5Z" stroke="currentColor" stroke-width="2.5"/><path d="m15.5 27 8.5-12 8.5 12L24 22.5 15.5 27Z" fill="currentColor"/></svg></div>
+   <div class="ns-brandname">NORTHSTAR<span>INSURANCE &amp; FINANCIAL PROTECTION</span></div>
+   <div class="ns-secure"><span></span> SECURE ACCOUNT ACCESS</div>
+  </div>
+  <section id="welcomePanel" class="ns-auth-panel">
+   <div class="ns-welcome-symbol" aria-hidden="true"><svg viewBox="0 0 120 120" fill="none"><circle cx="60" cy="60" r="55" stroke="#dce9f2" stroke-width="1.5"/><circle cx="60" cy="60" r="43" stroke="#e7eff5" stroke-width="1.5"/><path d="M60 22 91 34v22c0 20-13 34-31 42-18-8-31-22-31-42V34l31-12Z" fill="#f1f7fb" stroke="#1e668d" stroke-width="2.4"/><path d="m43 60 12 12 23-27" stroke="#168b83" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+   <div class="ns-eyebrow">YOUR NORTHSTAR ACCOUNT</div>
+   <h1>Protection that moves with you.</h1>
+   <p class="ns-intro">A clearer way to stay connected to your coverage. Review your policies, follow claims and keep important documents close at hand.</p>
+   <div class="ns-welcome-actions">
+    <button type="button" class="ns-btn ns-btn-primary" id="welcomeSignIn">Sign in to your account <span>→</span></button>
+    <button type="button" class="ns-btn ns-btn-secondary" id="welcomeCreate">Create an account</button>
+   </div>
+   <div class="ns-feature-row"><div><b>01</b><span>Policies<br>in one place</span></div><div><b>02</b><span>Claims<br>and updates</span></div><div><b>03</b><span>Documents<br>when needed</span></div></div>
+   <div class="ns-auth-bottom"><span>Need help accessing your account?</span><span class="ns-help-copy">Contact your Northstar service team.</span></div>
   </section>
-  <section class="auth-form">
-   <div id="loginPanel">
-    <div class="eyebrow">YOUR PRIVATE CLIENT PORTAL</div><h2>Welcome back</h2><p class="lead">Sign in to review your insurance portfolio and manage your protection.</p>
-    <form id="loginForm">
-      <div class="field"><label for="loginEmail">Email address</label><input id="loginEmail" type="email" autocomplete="email" value="" required></div>
-      <div class="field"><label for="loginPassword">Password <button type="button" class="link" style="float:right" id="forgotBtn">Forgot password?</button></label><input id="loginPassword" type="password" autocomplete="current-password" value="" required></div>
-      <label class="checkline"><input id="rememberMe" type="checkbox" checked> Remember me on this device</label>
-      <button class="btn primary full" type="submit">Sign in securely →</button>
-     </form>
-     <div class="msg" id="authMsg" aria-live="polite"></div>
-     <div class="auth-switch">New to Northstar? <button id="showRegister">Create an account</button></div>
-     <div class="auth-foot"><p>Your information is protected with secure account access.</p><p>By continuing, you agree to the Northstar Terms of Service and Privacy Notice.</p><p>© 2026 Northstar Insurance Group ·</p></div>
-   </div>
-   <div id="registerPanel" class="hidden">
-    <button type="button" class="auth-back" data-auth-back>← Back to sign in</button>
-    <div class="eyebrow">BECOME A PRIVATE CLIENT</div><h2>Create your account</h2><p class="lead">Set up your customer profile in a few simple steps.</p>
-    <form id="registerForm">
-     <div class="row2"><div class="field"><label for="regFirst">First name</label><input id="regFirst" autocomplete="given-name" required></div><div class="field"><label for="regLast">Last name</label><input id="regLast" autocomplete="family-name" required></div></div>
-     <div class="field"><label for="regEmail">Email address</label><input id="regEmail" type="email" autocomplete="email" value="" required></div>
-     <div class="field"><label for="regPhone">Mobile phone</label><input id="regPhone" type="tel" autocomplete="tel" required></div>
-     <div class="field"><label for="regAddress">Residential address</label><input id="regAddress" autocomplete="street-address" required></div>
-     <div class="row2"><div class="field"><label for="regPassword">Password</label><input id="regPassword" type="password" autocomplete="new-password" placeholder="At least 10 characters" required></div><div class="field"><label for="regConfirm">Confirm password</label><input id="regConfirm" type="password" autocomplete="new-password" required></div></div>
-     <label class="checkline"><input id="regTerms" type="checkbox" required> I agree to the Terms of Service and Privacy Notice.</label>
-     <button class="btn primary full" type="submit">Create account</button>
-    </form>
-    <div class="msg" id="regMsg"></div><div class="auth-switch">Already registered? <button id="showLogin">Sign in</button></div>
-   </div>
-   <div id="forgotPanel" class="hidden">
-    <button type="button" class="auth-back" data-auth-back>← Back to sign in</button>
-    <div class="eyebrow">ACCOUNT RECOVERY</div><h2>Reset your password</h2><p class="lead">Enter the email address associated with your account.</p>
-    <form id="forgotForm"><div class="field"><label for="forgotEmail">Email address</label><input id="forgotEmail" type="email" autocomplete="email" required></div><button class="btn primary full" type="submit">Send recovery instructions</button></form>
-    <div class="msg" id="forgotMsg"></div><div class="auth-switch"><button id="forgotBack">Back to sign in</button></div>
-   </div>
+  <section id="loginPanel" class="ns-auth-panel hidden">
+   <button type="button" class="ns-back" id="backWelcome">← <span>Back</span></button>
+   <div class="ns-eyebrow">POLICYHOLDER ACCOUNT</div>
+   <h1 class="ns-login-title">Welcome back.</h1>
+   <p class="ns-intro ns-login-intro">Sign in to securely access your Northstar account.</p>
+   <form id="loginForm" class="ns-login-form">
+    <div class="ns-field"><label for="loginEmail">Email address</label><input id="loginEmail" type="email" autocomplete="username" inputmode="email" placeholder="you@example.com" required></div>
+    <div class="ns-field"><div class="ns-label-row"><label for="loginPassword">Password</label><button type="button" class="ns-text-link" id="forgotBtn">Forgot password?</button></div><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Enter your password" required></div>
+    <label class="ns-remember"><input id="rememberMe" type="checkbox" checked><span>Remember me on this device</span></label>
+    <button class="ns-btn ns-btn-primary" type="submit">Sign in <span>→</span></button>
+   </form>
+   <div class="msg ns-auth-message" id="authMsg" aria-live="polite"></div>
+   <div class="ns-or"><span>NEW TO NORTHSTAR?</span></div>
+   <button type="button" class="ns-register-link" id="showRegister">Create your online account <span>→</span></button>
+   <div class="ns-security-note"><span class="ns-lock" aria-hidden="true">⌑</span><span><b>Your privacy matters.</b> Keep your password private and sign out when using a shared device.</span></div>
+   <div class="ns-legal">By continuing, you agree to our <a href="#" id="termsLink">Terms of Use</a> and <a href="#" id="privacyLink">Privacy Notice</a>.</div>
+   <div class="ns-copyright">© 2026 Northstar Insurance Group. All rights reserved.</div>
   </section>
- </div>
+  <section id="registerPanel" class="ns-auth-panel hidden">
+   <button type="button" class="ns-back" data-auth-back>← <span>Back to sign in</span></button>
+   <div class="ns-eyebrow">GET STARTED</div><h1 class="ns-login-title">Create your account.</h1><p class="ns-intro">Set up secure online access to your Northstar account.</p>
+   <form id="registerForm">
+    <div class="row2"><div class="ns-field"><label for="regFirst">First name</label><input id="regFirst" autocomplete="given-name" required></div><div class="ns-field"><label for="regLast">Last name</label><input id="regLast" autocomplete="family-name" required></div></div>
+    <div class="ns-field"><label for="regEmail">Email address</label><input id="regEmail" type="email" autocomplete="email" required></div>
+    <div class="ns-field"><label for="regPhone">Mobile phone</label><input id="regPhone" type="tel" autocomplete="tel" required></div>
+    <div class="ns-field"><label for="regAddress">Residential address</label><input id="regAddress" autocomplete="street-address" required></div>
+    <div class="row2"><div class="ns-field"><label for="regPassword">Password</label><input id="regPassword" type="password" autocomplete="new-password" placeholder="At least 10 characters" required></div><div class="ns-field"><label for="regConfirm">Confirm password</label><input id="regConfirm" type="password" autocomplete="new-password" required></div></div>
+    <label class="ns-remember"><input id="regTerms" type="checkbox" required><span>I agree to the Terms of Service and Privacy Notice.</span></label>
+    <button class="ns-btn ns-btn-primary" type="submit">Create account <span>→</span></button>
+   </form>
+   <div class="msg ns-auth-message" id="regMsg"></div><div class="ns-copyright">© 2026 Northstar Insurance Group.</div>
+  </section>
+  <section id="forgotPanel" class="ns-auth-panel hidden">
+   <button type="button" class="ns-back" data-auth-back>← <span>Back to sign in</span></button>
+   <div class="ns-eyebrow">ACCOUNT RECOVERY</div><h1 class="ns-login-title">Reset your password.</h1><p class="ns-intro">Enter the email address associated with your Northstar account. We'll send recovery instructions if an account is found.</p>
+   <form id="forgotForm"><div class="ns-field"><label for="forgotEmail">Email address</label><input id="forgotEmail" type="email" autocomplete="email" required></div><button class="ns-btn ns-btn-primary" type="submit">Send recovery instructions <span>→</span></button></form>
+   <div class="msg ns-auth-message" id="forgotMsg"></div><div class="ns-copyright">© 2026 Northstar Insurance Group.</div>
+  </section>
+ </main>
 </div>
 <div id="appView" class="app-shell hidden">
  <aside class="sidebar glass">
@@ -1108,10 +1221,10 @@ function closeApp(){
  user=null;S=defaults();selectedProduct=0;notifUnread=false;docOldest=false;
  closeModal();$('main').innerHTML='';$('avatar').textContent='';$('toast').style.display='none';
  document.querySelectorAll('#authView form').forEach(f=>f.reset());
- $('appView').classList.add('hidden');$('authView').classList.remove('hidden');history.replaceState(null,'',location.pathname+location.search);authPanel('loginPanel');
+ $('appView').classList.add('hidden');$('authView').classList.remove('hidden');history.replaceState(null,'',location.pathname+location.search);authPanel('welcomePanel');
 }
-function authPanel(w){['loginPanel','registerPanel','forgotPanel'].forEach(x=>$(x).classList.toggle('hidden',x!==w));['authMsg','regMsg','forgotMsg'].forEach(x=>$(x).textContent='')}
-$('showRegister').onclick=()=>authPanel('registerPanel');$('showLogin').onclick=()=>authPanel('loginPanel');$('forgotBtn').onclick=()=>authPanel('forgotPanel');$('forgotBack').onclick=()=>authPanel('loginPanel');document.querySelectorAll('[data-auth-back]').forEach(b=>b.onclick=()=>authPanel('loginPanel'));
+function authPanel(w){['welcomePanel','loginPanel','registerPanel','forgotPanel'].forEach(x=>$(x).classList.toggle('hidden',x!==w));['authMsg','regMsg','forgotMsg'].forEach(x=>$(x).textContent='')}
+$('welcomeSignIn').onclick=()=>authPanel('loginPanel');$('welcomeCreate').onclick=()=>authPanel('registerPanel');$('backWelcome').onclick=()=>authPanel('welcomePanel');$('showRegister').onclick=()=>authPanel('registerPanel');$('showLogin').onclick=()=>authPanel('loginPanel');$('forgotBtn').onclick=()=>authPanel('forgotPanel');$('forgotBack').onclick=()=>authPanel('loginPanel');document.querySelectorAll('[data-auth-back]').forEach(b=>b.onclick=()=>authPanel('loginPanel'));
 $('legalBtn').onclick=()=>modal(`<div class="about">${aboutText}</div>${actions('','','Close')}`);
 $('loginForm').onsubmit=async e=>{e.preventDefault();const msg=$('authMsg');if(!sb){msg.textContent=offline;return}const btn=e.target.querySelector('[type=submit]');btn.disabled=true;msg.textContent='Signing in…';
  localStorage.setItem('northstar.remember',$('rememberMe').checked?'1':'0');
