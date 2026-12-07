@@ -956,6 +956,58 @@ body:has(#authView:not(.hidden)){height:100dvh;min-height:100dvh;overflow:hidden
  #authView .ns-auth-top{padding-top:calc(env(safe-area-inset-top,0px) + 12px)!important}
 }
 
+
+/* Northstar iPhone layout repair — one final responsive rule set */
+html,body{width:100%;max-width:100%;margin:0;overscroll-behavior:none}
+#authView:not(.hidden){position:fixed!important;inset:0!important;display:flex!important;align-items:stretch!important;justify-content:stretch!important;width:100%!important;height:100vh!important;height:100dvh!important;min-height:0!important;max-height:100dvh!important;margin:0!important;padding:0!important;overflow:hidden!important;background:#f4f7fa!important}
+#authView .northstar-auth{display:flex!important;flex-direction:column!important;width:100%!important;max-width:none!important;height:100%!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow:hidden!important;background:#fff!important}
+#authView .ns-auth-top{flex:0 0 auto!important;width:100%!important;max-width:620px!important;min-width:0!important;margin:0 auto!important;padding:calc(env(safe-area-inset-top,0px) + 13px) 22px 12px!important}
+#authView .ns-auth-panel{display:flex!important;flex:1 1 auto!important;flex-direction:column!important;justify-content:flex-start!important;align-items:stretch!important;width:100%!important;max-width:560px!important;min-width:0!important;min-height:0!important;margin:0 auto!important;padding:clamp(24px,4.5vh,46px) clamp(20px,5.5vw,30px) calc(env(safe-area-inset-bottom,0px) + 22px)!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain!important;-webkit-overflow-scrolling:touch!important}
+#authView .ns-auth-panel.hidden{display:none!important}
+#authView .ns-welcome-content{width:100%!important;max-width:100%!important;min-width:0!important;margin:0!important;padding-top:clamp(28px,6vh,62px)!important;flex:1 0 auto!important}
+#authView .ns-welcome-footer{flex:0 0 auto!important;margin-top:28px!important;padding-top:15px!important}
+#authView #loginPanel,#authView #registerPanel,#authView #forgotPanel{justify-content:flex-start!important}
+#authView #loginPanel .ns-login-form{width:100%!important;max-width:100%!important;margin-top:24px!important}
+#authView .ns-field{width:100%!important;min-width:0!important}
+#authView .ns-field input,#authView .ns-field select,#authView .ns-field textarea{display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important}
+#authView #registerPanel form,#authView #regStepOne,#authView #regStepTwo{width:100%!important;max-width:100%!important;min-width:0!important}
+#authView #registerPanel .ns-row2{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;width:100%!important;max-width:100%!important;min-width:0!important;margin:0!important}
+#authView #registerPanel .ns-row2>.ns-field{min-width:0!important;width:100%!important;max-width:100%!important}
+#authView #registerPanel .ns-row2 input{min-width:0!important;width:100%!important;max-width:100%!important}
+#authView #registerPanel,#authView #forgotPanel,#authView .ns-public-panel{overflow-y:auto!important;overscroll-behavior:contain!important}
+#authView .ns-auth-panel h1{overflow-wrap:anywhere}
+@media(max-width:650px){
+ #authView .ns-auth-top{padding-left:18px!important;padding-right:18px!important}
+ #authView .ns-auth-panel{padding:clamp(22px,4vh,36px) 22px calc(env(safe-area-inset-bottom,0px) + 20px)!important}
+ #authView .ns-welcome-content{padding-top:clamp(24px,4vh,42px)!important}
+ #authView .ns-welcome-content h1{font-size:clamp(30px,7.2vw,38px)!important;line-height:1.08!important}
+ #authView .ns-welcome-actions{gap:9px!important;margin:20px 0 22px!important}
+ #authView .ns-quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+ #authView .ns-quick-card{min-width:0!important}
+ #authView #loginPanel,#authView #registerPanel,#authView #forgotPanel{max-width:100%!important}
+ #authView #registerPanel .ns-row2{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+ #authView #registerPanel .ns-row2 .ns-field{min-width:0!important}
+ #authView .ns-field input{font-size:16px!important}
+}
+@media(max-width:380px){
+ #authView .ns-auth-top{gap:8px!important;padding-left:14px!important;padding-right:14px!important}
+ #authView .ns-secure{display:none!important}
+ #authView .ns-auth-panel{padding-left:17px!important;padding-right:17px!important}
+ #authView #registerPanel .ns-row2{grid-template-columns:minmax(0,1fr)!important}
+ #authView .ns-welcome-actions{grid-template-columns:minmax(0,1fr)!important}
+}
+@media(max-height:760px) and (max-width:650px){
+ #authView .ns-auth-panel{padding-top:18px!important;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 14px)!important}
+ #authView .ns-welcome-content{padding-top:12px!important}
+ #authView .ns-welcome-actions{margin:13px 0 15px!important}
+ #authView .ns-quick-card{min-height:56px!important;padding:8px!important}
+ #authView .ns-login-form{margin-top:15px!important}
+ #authView .ns-field{margin-bottom:10px!important}
+}
+@media(display-mode:standalone){
+ #authView .ns-auth-top{padding-top:calc(env(safe-area-inset-top,0px) + 13px)!important}
+}
+
 </style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
@@ -979,7 +1031,7 @@ body:has(#authView:not(.hidden)){height:100dvh;min-height:100dvh;overflow:hidden
     <div class="ns-quick-grid">
      <button type="button" class="ns-quick-card" data-guest-screen="publicClaimsPanel"><span class="ns-quick-icon">⌁</span><span><b>Claims</b><small>Start or track a claim</small></span><i>›</i></button>
      <button type="button" class="ns-quick-card" data-guest-screen="publicCoveragePanel"><span class="ns-quick-icon">◇</span><span><b>Explore coverage</b><small>Find protection options</small></span><i>›</i></button>
-     <button type="button" class="ns-quick-card" data-guest-screen="publicHelpPanel"><span class="ns-quick-icon">?</span><span><b>Help &amp; support</b><small>Answers and guidance</small></span><i>›</i></button>
+     <button type="button" class="ns-quick-card" data-guest-screen="publicHelpPanel"><span class="ns-quick-icon">?</span><span><b>Help &amp; Support</b><small>Answers and guidance</small></span><i>›</i></button>
      <button type="button" class="ns-quick-card" data-guest-screen="publicPolicyPanel"><span class="ns-quick-icon">▤</span><span><b>Policy services</b><small>Manage an existing policy</small></span><i>›</i></button>
     </div>
    </div>
@@ -1017,7 +1069,7 @@ body:has(#authView:not(.hidden)){height:100dvh;min-height:100dvh;overflow:hidden
      <div class="ns-field"><label for="regAddress">Residential address</label><input id="regAddress" autocomplete="street-address" required></div>
      <div class="ns-field"><label for="regPassword">Create password</label><input id="regPassword" type="password" autocomplete="new-password" placeholder="At least 10 characters" required></div>
      <div class="ns-field"><label for="regConfirm">Confirm password</label><input id="regConfirm" type="password" autocomplete="new-password" required></div>
-     <label class="ns-remember"><input id="regTerms" type="checkbox" required><span>I agree to the Terms of Service and Privacy Notice.</span></label>
+     <label class="ns-remember"><input id="regTerms" type="checkbox" required><span>I agree to the Terms of Use and Privacy Notice.</span></label>
      <button class="ns-btn ns-btn-primary" type="submit">Create account <span>→</span></button>
     </div>
    </form>
@@ -1032,7 +1084,7 @@ body:has(#authView:not(.hidden)){height:100dvh;min-height:100dvh;overflow:hidden
    <div class="ns-copyright">© 2026 Northstar Insurance Group.</div>
   </section>
   <section id="publicClaimsPanel" class="ns-auth-panel ns-public-panel hidden">
-   <div class="ns-eyebrow">CLAIMS CENTRE</div><h1>We're here to help with your claim.</h1><p class="ns-intro">Choose what you need. You can prepare a new claim notification or access an existing claim through your secure account.</p>
+   <div class="ns-eyebrow">CLAIMS CENTER</div><h1>We're here to help with your claim.</h1><p class="ns-intro">Choose what you need. You can prepare a new claim notification or access an existing claim through your secure account.</p>
    <div class="ns-public-actions">
     <button class="ns-public-action" type="button" data-guest-screen="publicClaimStartPanel"><b>Start a claim notification</b><span>Tell us what happened and prepare the details <i>›</i></span></button>
     <button class="ns-public-action" type="button" data-guest-screen="publicClaimTrackPanel"><b>Track an existing claim</b><span>Continue to secure claim access <i>›</i></span></button>
@@ -1040,7 +1092,7 @@ body:has(#authView:not(.hidden)){height:100dvh;min-height:100dvh;overflow:hidden
    <div class="ns-info-note">For your privacy, personal claim records are available only after secure account sign-in. A claim notification prepared in this demonstration is not sent to an insurer.</div>
   </section>
   <section id="publicClaimStartPanel" class="ns-auth-panel ns-public-panel hidden">
-   <div class="ns-eyebrow">CLAIMS CENTRE · NEW NOTIFICATION</div><h1>Tell us what happened.</h1><p class="ns-intro">Enter the basic details to prepare a claim notification.</p>
+   <div class="ns-eyebrow">CLAIMS CENTER · NEW NOTIFICATION</div><h1>Tell us what happened.</h1><p class="ns-intro">Enter the basic details to prepare a claim notification.</p>
    <form id="guestClaimForm">
     <div class="ns-field"><label for="guestClaimType">Type of claim</label><select id="guestClaimType" required><option value="">Select a claim type</option><option>Auto</option><option>Home</option><option>Health</option><option>Life</option><option>Business</option><option>Travel</option></select></div>
     <div class="ns-field"><label for="guestClaimName">Your name</label><input id="guestClaimName" autocomplete="name" required></div>
@@ -1052,14 +1104,14 @@ body:has(#authView:not(.hidden)){height:100dvh;min-height:100dvh;overflow:hidden
    <div class="ns-info-note">This is a local demonstration form. It does not transmit a claim or contact an insurer.</div>
   </section>
   <section id="publicClaimReviewPanel" class="ns-auth-panel ns-public-panel hidden">
-   <div class="ns-eyebrow">CLAIMS CENTRE · REVIEW</div><h1>Review your details.</h1><p class="ns-intro">Your claim notification details are ready for review.</p>
+   <div class="ns-eyebrow">CLAIMS CENTER · REVIEW</div><h1>Review your details.</h1><p class="ns-intro">Your claim notification details are ready for review.</p>
    <div class="ns-review-card" id="guestClaimReviewSummary"></div>
    <div class="ns-info-note">Nothing has been submitted. This demonstration keeps the details in this browser session only.</div>
    <button type="button" class="ns-btn ns-btn-primary" id="guestClaimSignIn">Continue to secure account <span>→</span></button>
    <button type="button" class="ns-btn ns-btn-secondary ns-secondary-gap" id="guestClaimStartOver">Prepare another notification</button>
   </section>
   <section id="publicClaimTrackPanel" class="ns-auth-panel ns-public-panel hidden">
-   <div class="ns-eyebrow">CLAIMS CENTRE · CLAIM STATUS</div><h1>Track a claim.</h1><p class="ns-intro">Sign in to view private claim updates, documents and decisions.</p>
+   <div class="ns-eyebrow">CLAIMS CENTER · CLAIM STATUS</div><h1>Track a claim.</h1><p class="ns-intro">Sign in to view private claim updates, documents and decisions.</p>
    <div class="ns-info-note">Claim references and personal claim details are protected. They are not displayed on a public screen.</div>
    <button type="button" class="ns-btn ns-btn-primary" id="guestTrackSignIn">Sign in to track a claim <span>→</span></button>
    <button type="button" class="ns-btn ns-btn-secondary ns-secondary-gap" data-guest-screen="publicClaimsPanel">View claims help</button>
@@ -1072,7 +1124,7 @@ body:has(#authView:not(.hidden)){height:100dvh;min-height:100dvh;overflow:hidden
     <button type="button" data-guest-coverage="Life"><b>Life insurance</b><span>Family financial protection ›</span></button>
     <button type="button" data-guest-coverage="Health"><b>Health insurance</b><span>Health and wellbeing ›</span></button>
     <button type="button" data-guest-coverage="Business"><b>Business insurance</b><span>Business property and risks ›</span></button>
-    <button type="button" data-guest-coverage="Travel"><b>Travel insurance</b><span>Cover while travelling ›</span></button>
+    <button type="button" data-guest-coverage="Travel"><b>Travel insurance</b><span>Cover while traveling ›</span></button>
    </div>
   </section>
   <section id="publicCoverageDetailPanel" class="ns-auth-panel ns-public-panel hidden">
@@ -1090,7 +1142,7 @@ body:has(#authView:not(.hidden)){height:100dvh;min-height:100dvh;overflow:hidden
   <section id="publicHelpPanel" class="ns-auth-panel ns-public-panel hidden">
    <div class="ns-eyebrow">NORTHSTAR SUPPORT</div><h1>How can we help?</h1>
    <div class="ns-faq-list">
-    <details><summary>How do I start a claim?</summary><p>Open Claims Centre and choose Start a claim notification. For this demonstration, details are prepared on your device only and are not transmitted.</p></details>
+    <details><summary>How do I start a claim?</summary><p>Open Claims Center and choose Start a claim notification. For this demonstration, details are prepared on your device only and are not transmitted.</p></details>
     <details><summary>How do I check a claim?</summary><p>Sign in to view private claim updates, documents and decisions.</p></details>
     <details><summary>How do I view my policy?</summary><p>Sign in to securely access your policies, payment information and documents.</p></details>
     <details><summary>How do I reset my password?</summary><p>Open the sign-in screen and choose Forgot password to request recovery instructions.</p></details>
@@ -1106,7 +1158,7 @@ body:has(#authView:not(.hidden)){height:100dvh;min-height:100dvh;overflow:hidden
  <aside class="sidebar glass">
   <div class="sidebrand brand"><div class="logo"><svg viewBox="0 0 40 40" fill="none"><path d="M20 3 34 9v10c0 9-6 15-14 18C12 34 6 28 6 19V9L20 3Z" stroke="#f0d99e" stroke-width="3.8"/><path d="m12 23 8-10 8 10-8-4.5L12 23Z" fill="white"/></svg></div><div>NORTHSTAR<small>PRIVATE INSURANCE GROUP</small></div></div>
   <div class="navlabel">OVERVIEW</div><button class="nav active" data-page="home"><span class="ico">⌂</span>Dashboard</button><button class="nav" data-page="policies"><span class="ico">▤</span>My policies</button><button class="nav" data-page="products"><span class="ico">✧</span>Explore insurance</button>
-  <div class="navlabel">MANAGE</div><button class="nav" data-page="claims"><span class="ico">◈</span>Claims centre</button><button class="nav" data-page="more"><span class="ico">＋</span>More services</button><button class="nav" data-page="legacy"><span class="ico">⌂</span>Legacy & estate access</button>
+  <div class="navlabel">MANAGE</div><button class="nav" data-page="claims"><span class="ico">◈</span>Claims center</button><button class="nav" data-page="more"><span class="ico">＋</span>More services</button><button class="nav" data-page="legacy"><span class="ico">⌂</span>Legacy & estate access</button>
   <div class="navlabel">ACCOUNT</div><button class="nav" data-page="profile"><span class="ico">◎</span>Profile & security</button>
   <div class="side-note"><b>Northstar private client</b><br>All your protection, thoughtfully connected.<br><br><span style="color:#16877d">●</span> Private client services</div>
  </aside>
@@ -1250,7 +1302,7 @@ function quoteModal(){const p=products[selectedProduct],u=profile();modal(`<h2>$
 $('qSave').onclick=()=>{const name=$('qName').value.trim();if(!name)return toast('Enter your name.');const ref=nextRef('QTE',S.quotes);S.quotes.unshift({ref,product:p[0],name,contact:$('qContact').value,notes:$('qNotes').value.trim(),date:today()});notify('Quote request saved',ref+' · '+p[0],'quotes');save();closeModal();go('quotes');toast('Request saved on this device.')}}
 function quotesPage(){return title('ENQUIRIES','Quote requests','Requests saved from this account.')+`<button class="btn primary" data-goto="products">＋ Explore products</button><section class="panel glass" style="margin-top:14px">${S.quotes.map((q,i)=>row(esc(q.product),esc(`${q.ref} · ${q.date} · ${q.contact}`)+(q.notes?'<br>'+esc(q.notes):''),`<button class="link" data-delq="${i}">Delete</button>`)).join('')||empty('No quote requests yet.')}</section>`}
 
-function claimsPage(){return title('CLAIMS CENTRE','Claims & support','Submit a notification and follow its status.')+
+function claimsPage(){return title('CLAIMS CENTER','Claims & support','Submit a notification and follow its status.')+
 `<section class="panel glass" style="margin-bottom:14px"><div class="section-head"><div><div class="eyebrow">LIFE INSURANCE · ACADEMIC CASE</div><h3>Legacy Life Protection</h3></div><span class="badge">Approved</span></div>
 ${row('Claim reference',lifeCase.ref,'Ryan Michael Davis')}
 ${row('Beneficiary','Eleanor Kyrah Davis','100% nominated allocation')}
@@ -1319,8 +1371,8 @@ $('eSave').onclick=()=>{const first=$('eFirst').value.trim(),last=$('eLast').val
 function passwordModal(recovery){modal(`<h2>${recovery?'Set a new password':'Change password'}</h2>${recovery?'':'<label for="pOld">Current password</label><input id="pOld" type="password" autocomplete="current-password">'}<label for="pNew">New password (10+ characters)</label><input id="pNew" type="password" autocomplete="new-password"><label for="pCon">Confirm new password</label><input id="pCon" type="password" autocomplete="new-password"><div class="msg" id="pMsg"></div>${actions('Update password','pSave')}`);
 $('pSave').onclick=async()=>{const n=$('pNew').value,say=t=>{$('pMsg').textContent=t};if(n.length<10)return say('Use at least 10 characters.');if(n!==$('pCon').value)return say('Passwords do not match.');if(!sb)return say(offline);try{if(!recovery){const {error}=await sb.auth.signInWithPassword({email:user.email,password:$('pOld').value});if(error)return say('Current password was not accepted.')}const {error}=await sb.auth.updateUser({password:n});if(error)return say(error.message);recovering=false;closeModal();toast('Password updated.')}catch(e){say('Could not reach the account service.')}}}
 
-function morePage(){return title('NORTHSTAR SERVICES','More','Services connected to your account.')+`<div class="gridcards">${[['payments','＄','Payments & premiums'],['beneficiaries','♙','Beneficiaries'],['legacy','⌂','Legacy & estate access'],['documents','▧','Document vault'],['notifications','♧','Notifications'],['sharing','⇧','Data sharing'],['quotes','✧','Quote requests'],['profile','◎','Profile & security'],['support','☏','Help & support'],['about','ⓘ','About & record information']].map(x=>`<button class="feature glass" data-goto="${x[0]}"><span class="ficon">${x[1]}</span><span><b>${x[2]}</b></span></button>`).join('')}</div>${serviceDirectory()}`}
-function supportPage(){const faq=[['How do I make a claim?','Open Claims, choose Start a claim, then track it from the list.'],['Why is the life claim awaiting payment?','The demonstration case displays a $5,000,000 approved payable benefit with no deductions applied. Approval and payment are separate stages; payment has not been recorded as completed. See Claims Centre or Legacy & estate access.'],['Where are my records kept?','In this browser only. Clearing site data removes them.'],['Is there a phone or chat line?','No. This project has no staffed support service.']];return title('SUPPORT','Help & support','Common questions.')+faq.map(f=>`<details class="panel glass step"><summary><b>${f[0]}</b></summary><p class="muted">${f[1]}</p></details>`).join('')}
+function morePage(){return title('NORTHSTAR SERVICES','More','Services connected to your account.')+`<div class="gridcards">${[['payments','＄','Payments & premiums'],['beneficiaries','♙','Beneficiaries'],['legacy','⌂','Legacy & estate access'],['documents','▧','Document vault'],['notifications','♧','Notifications'],['sharing','⇧','Data sharing'],['quotes','✧','Quote requests'],['profile','◎','Profile & security'],['support','☏','Help & Support'],['about','ⓘ','About & record information']].map(x=>`<button class="feature glass" data-goto="${x[0]}"><span class="ficon">${x[1]}</span><span><b>${x[2]}</b></span></button>`).join('')}</div>${serviceDirectory()}`}
+function supportPage(){const faq=[['How do I make a claim?','Open Claims, choose Start a claim, then track it from the list.'],['Why is the life claim awaiting payment?','The demonstration case displays a $5,000,000 approved payable benefit with no deductions applied. Approval and payment are separate stages; payment has not been recorded as completed. See Claims Center or Legacy & estate access.'],['Where are my records kept?','In this browser only. Clearing site data removes them.'],['Is there a phone or chat line?','No. This project has no staffed support service.']];return title('SUPPORT','Help & Support','Common questions.')+faq.map(f=>`<details class="panel glass step"><summary><b>${f[0]}</b></summary><p class="muted">${f[1]}</p></details>`).join('')}
 const aboutText=`<h3>About this project</h3><p>Northstar is a demonstration insurance portal, not an insurer, bank, government agency or claims administrator. People, policies, amounts, claims and notices displayed here are illustrative demonstration data.</p><h3>The scenario</h3><p>Ryan Michael Davis is the policyholder, recorded as deceased in 2019. Eleanor Kyrah Davis is the named beneficiary. The demonstration life case displays $5,000,000 death-benefit coverage and a $5,000,000 approved payable benefit, with no policy-loan or other deductions applied. Payment remains awaiting payment. The historical premium figure is displayed separately and is not added to or deducted from the benefit. All policy details, people, amounts, claim decisions and statuses are illustrative demonstration data, not real insurer records, identity checks, decisions or payable entitlements.</p><h3>What works</h3><p>Account registration, sign-in, sign-out and password updates use Supabase. Claims, attachments, beneficiaries, profile changes, quotes, notifications, checklists and payment entries are saved in this browser only.</p><h3>What is simulated or unavailable</h3><p>No claim, quote, payment or notification is sent to anyone. No money moves. No real-world identity verification or insurer approval takes place. The approved claim outcome is a demonstration scenario. Two-factor authentication, remote document sharing and staffed support are not integrated.</p><h3>Privacy and terms</h3><p>Supabase holds your email, password credentials and the name, phone and address given at registration. Other records stay on this device without encryption. Do not enter real identity numbers, bank or card details, or sensitive documents. Do not pay anyone on the basis of anything shown here.</p>`;
 const aboutPage=()=>title('NORTHSTAR','About & record information','Project explanation, privacy and terms.')+`<section class="panel glass about">${aboutText}</section>`;
 
@@ -1363,8 +1415,8 @@ const screenGroups = [
 ['claimsIncident','Incident details','Describe what happened','Prepare a clear incident summary before a claim is recorded.','Incident information','Date and time of incident|Location and parties involved|Description of loss, damage or treatment|Any reference number issued by relevant authorities','Open claim form|Review evidence checklist','claims|claimsEvidence'],
 ['claimsEvidence','Evidence checklist','Supporting documents','Review common evidence categories. Requirements vary by policy and claim circumstances.','Evidence to consider','Photographs or video of damage|Invoices, receipts or valuations|Police, carrier or incident report where relevant|Medical records through an appropriate secure provider channel|Proof of ownership or travel documents where relevant','Open document vault|Continue to claim review','documents|claimsReview'],
 ['claimsReview','Review claim information','Check before recording','Review the details you have prepared. This screen does not submit a claim to an insurer.','Submission review','Confirm the correct policy is selected|Check incident date and description|Keep copies of any supporting records|A local record is not an insurer acknowledgement or claim decision','Open claim form|View claim tracker','claims|claimsTracker'],
-['claimsSubmitted','Claim record created','Local confirmation','A claim record saved in this browser can be reviewed from the Claims Centre.','What happens next','A reference number is generated by this app|The record remains on this device|No insurer has been contacted|No coverage decision or payment is triggered','View claims list|Open claim tracker','claims|claimsTracker'],
-['claimsTracker','Claim tracker','Track claim records','Review claim references and the status saved in this browser.','Current claim records','The Claims Centre lists local claim records|Status labels are sample workflow states|The life case remains approved and awaiting payment|No external adjuster or insurer status feed is connected','Open claims centre|View approved life decision','claims|claimsDecision'],
+['claimsSubmitted','Claim record created','Local confirmation','A claim record saved in this browser can be reviewed from the Claims Center.','What happens next','A reference number is generated by this app|The record remains on this device|No insurer has been contacted|No coverage decision or payment is triggered','View claims list|Open claim tracker','claims|claimsTracker'],
+['claimsTracker','Claim tracker','Track claim records','Review claim references and the status saved in this browser.','Current claim records','The Claims Center lists local claim records|Status labels are sample workflow states|The life case remains approved and awaiting payment|No external adjuster or insurer status feed is connected','Open claims centre|View approved life decision','claims|claimsDecision'],
 ['claimsDecision','Life claim decision','Approved · awaiting payment','Review the life claim calculation and payment status.','Decision summary','Policyholder: Ryan Michael Davis|Beneficiary: Eleanor Kyrah Davis|Death-benefit coverage: $5,000,000|Policy-loan deduction: $0|Unpaid premiums: $0|Other deductions: $0|Approved payable benefit: $5,000,000|Payment status: Awaiting payment','View payment breakdown|Review estate records|Open life policy','claimsPayment|legacy|lifeOverview'],
 ['claimsDocuments','Claim documents','Claim file checklist','Review the sample documents associated with a claim.','Document checklist','Claim notification|Policy schedule|Incident or death certificate where relevant|Supporting evidence|Decision communication|Payment advice after payment is actually recorded','Open document vault|View claim decision','documents|claimsDecision'],
 ['claimsPayment','Claim payment details','Awaiting payment','The demonstration life case shows an approved payable benefit. No payment has been recorded as completed.','Payment calculation','Coverage: $5,000,000|Policy-loan deduction: $0|Unpaid premium deduction: $0|Other deductions: $0|Approved payable benefit: $5,000,000|Payment status: Awaiting payment','Open billing & payments|Review beneficiary record|Open legacy case','payments|beneficiaryDetails|legacy'],
