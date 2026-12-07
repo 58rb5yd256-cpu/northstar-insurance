@@ -1734,7 +1734,7 @@ $('regTermsLink').onclick=e=>{e.preventDefault();$('termsLink').click()};
 $('regPrivacyLink').onclick=e=>{e.preventDefault();$('privacyLink').click()};
 
 $('legalBtn').onclick=()=>modal(`<div class="about">${aboutText}</div>${actions('','','Close')}`);
-$('loginForm').onsubmit=e=>{e.preventDefault();const msg=$('authMsg'),email=$('loginEmail').value.trim(),password=$('loginPassword').value;if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)){msg.textContent='Enter your Gmail address.';return}if(password!=='Northstar2026!'){msg.textContent='That demo password is not correct. Use the password shown below.';msg.setAttribute('role','alert');return}localStorage.setItem('northstar.remember',$('rememberMe').checked?'1':'0');msg.textContent='';openApp({id:'northstar-local-demo',email,user_metadata:{first_name:'Northstar',last_name:'Client'}})};
+$('loginForm').onsubmit=e=>{e.preventDefault();const msg=$('authMsg'),email=$('loginEmail').value.trim(),password=$('loginPassword').value;if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){msg.textContent='Enter your Gmail address.';return}if(password!=='Northstar2026!'){msg.textContent='That demo password is not correct. Use the password shown below.';msg.setAttribute('role','alert');return}localStorage.setItem('northstar.remember',$('rememberMe').checked?'1':'0');msg.textContent='';openApp({id:'northstar-local-demo',email,user_metadata:{first_name:'Northstar',last_name:'Client'}})};
 $('registerForm').onsubmit=async e=>{e.preventDefault();const msg=$('regMsg'),pass=$('regPassword').value;
  const v=i=>$(i).value.trim();
  const required=['regFirst','regLast','regDob','regEmail','regPhone','regAddress','regPassword','regConfirm'];
