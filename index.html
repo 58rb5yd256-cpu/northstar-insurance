@@ -1011,13 +1011,44 @@ html,body{width:100%;max-width:100%;margin:0;overscroll-behavior:none}
 </style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>/* Northstar nine-screen portal wrapper */
 #authView:not(.hidden){display:block!important;position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;min-height:0!important;margin:0!important;padding:0!important;overflow:hidden!important;background:#fff!important;z-index:100!important}
-#authView .northstar-auth{display:none!important}
 #nsPortalFrame{display:block!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;border:0!important}
+</style>
+
+<style id="northstar-native-auth">
+#authView:not(.hidden){display:flex!important;position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;min-height:0!important;align-items:center!important;justify-content:center!important;overflow-y:auto!important;overflow-x:hidden!important;padding:18px!important;background:radial-gradient(ellipse at 15% 0%,#e6f4f6 0,transparent 42%),linear-gradient(145deg,#f4f8fb,#eaf1f5)!important;z-index:100!important}
+#authView .northstar-auth{display:flex!important;width:min(100%,480px)!important;min-height:min(790px,calc(100dvh - 36px))!important;height:auto!important;margin:auto!important;border:1px solid rgba(255,255,255,.95)!important;border-radius:28px!important;background:rgba(255,255,255,.94)!important;box-shadow:0 24px 70px rgba(18,55,80,.16)!important;overflow:hidden!important}
+#authView .ns-auth-top{padding:22px 24px 18px!important;flex-shrink:0!important}
+#authView .ns-brandmark{width:58px!important;height:58px!important;flex:0 0 58px!important;border-radius:19px!important;background:linear-gradient(145deg,#1b6d87,#10395b)!important;box-shadow:inset 0 2px 4px #ffffff88,0 10px 22px #10395b30!important}
+#authView .ns-brandmark svg{width:42px!important;height:42px!important}
+#authView .ns-brandname{font-size:17px!important;letter-spacing:1.4px!important}
+#authView .ns-auth-panel{min-height:0!important;overflow-y:auto!important;overscroll-behavior:contain!important}
+#authView #welcomePanel{justify-content:space-between!important;gap:18px!important;flex:1 1 auto!important}
+#authView .ns-quick-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important;margin-top:14px!important}
+#authView .ns-quick-card{min-height:136px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:9px!important;padding:14px 8px!important;border:1px solid rgba(255,255,255,.95)!important;border-radius:20px!important;background:linear-gradient(145deg,#f7fbff,#e9f1f7)!important;box-shadow:8px 9px 18px rgba(26,62,91,.10),-6px -6px 16px rgba(255,255,255,.95)!important;text-align:center!important;color:#183d58!important}
+#authView .ns-quick-card>span:nth-child(2){display:flex!important;flex-direction:column!important;gap:4px!important}
+#authView .ns-quick-card b{font-size:12px!important;color:#173e5b!important}
+#authView .ns-quick-card small{font-size:9px!important;color:#718494!important;line-height:1.4!important}
+#authView .ns-quick-card i{display:none!important}
+#authView .ns-quick-icon{width:66px!important;height:66px!important;flex:0 0 66px!important;display:grid!important;place-items:center!important;border-radius:50%!important;font-size:26px!important;font-weight:800!important;color:#fff!important;background:linear-gradient(145deg,#58a8b8 0%,#1d6686 54%,#123d60 100%)!important;border:1px solid rgba(255,255,255,.75)!important;box-shadow:inset 0 3px 6px rgba(255,255,255,.5),inset 0 -7px 12px rgba(5,35,58,.28),0 9px 17px rgba(17,65,94,.25)!important;text-shadow:0 2px 4px rgba(0,0,0,.22)!important}
+#authView .ns-spinner{display:inline-block!important;width:15px!important;height:15px!important;border:2px solid rgba(255,255,255,.45)!important;border-top-color:#fff!important;border-radius:50%!important;animation:nsSpin .7s linear infinite!important}
+@keyframes nsSpin{to{transform:rotate(360deg)}}
+#authView .ns-btn:disabled{opacity:.72!important;cursor:wait!important}
+#authView .ns-back{display:none!important}
+@media(max-width:650px){
+ #authView:not(.hidden){display:flex!important;padding:0!important;align-items:stretch!important;justify-content:flex-start!important;overflow:hidden!important}
+ #authView .northstar-auth{width:100%!important;max-width:none!important;height:100dvh!important;min-height:100dvh!important;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+ #authView .ns-auth-top{padding:calc(env(safe-area-inset-top,0px) + 15px) 21px 14px!important}
+ #authView .ns-auth-panel{flex:1 1 auto!important;padding:23px 22px calc(env(safe-area-inset-bottom,0px) + 23px)!important}
+ #authView #welcomePanel{padding-top:25px!important}
+ #authView .ns-welcome-actions{margin:18px 0!important}
+ #authView .ns-quick-grid{gap:12px!important}
+ #authView .ns-quick-card{min-height:128px!important;padding:11px 7px!important}
+ #authView .ns-quick-icon{width:62px!important;height:62px!important;flex-basis:62px!important;font-size:24px!important}
+}
 </style>
 </head>
 <body>
 <div id="authView" class="auth-wrap">
- <iframe id="nsPortalFrame" src="./northstar-portal.html" title="Northstar welcome and guest services" style="display:block;width:100%;height:100dvh;min-height:100svh;border:0;background:#fff"></iframe>
 <main class="northstar-auth" aria-label="Northstar insurance portal">
   <header class="ns-auth-top">
    <div class="ns-brandmark" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M24 3.5 41 10v12.2c0 10.8-7.2 18.1-17 22.3C14.2 40.3 7 33 7 22.2V10L24 3.5Z" stroke="currentColor" stroke-width="2.5"/><path d="m15.5 27 8.5-12 8.5 12L24 22.5 15.5 27Z" fill="currentColor"/></svg></div>
@@ -1478,15 +1509,14 @@ const avatar=()=>{const p=profile();$('avatar').textContent=initials(p.first+' '
 
 /* ---------- Session ---------- */
 function openApp(u){
- const same=user&&user.id===u.id;
+ const alreadyOpen=!!(user&&user.id===u.id&&!$('appView').classList.contains('hidden'));
  user={id:u.id,email:u.email,meta:u.user_metadata||{}};
- if(same)return;
+ if(alreadyOpen)return;
  load();$('authView').classList.add('hidden');$('appView').classList.remove('hidden');$('loginPassword').value='';
  history.replaceState({product:0},'',location.pathname+location.search+'#home');
  avatar();go('home');
 }
 function closeApp(){
- try{nsPortalFrame?.contentWindow?.postMessage({type:'ns-reset'},'*')}catch(e){}
  user=null;S=defaults();selectedProduct=0;notifUnread=false;docOldest=false;
  closeModal();$('main').innerHTML='';$('avatar').textContent='';$('toast').style.display='none';
  document.querySelectorAll('#authView form').forEach(f=>f.reset());
@@ -1516,9 +1546,9 @@ $('guestClaimForm').onsubmit=e=>{e.preventDefault();guestClaimDraft={type:$('gue
 $('regContinue').onclick=()=>{const fields=[...$('regStepOne').querySelectorAll('input')];const invalid=fields.find(x=>!x.checkValidity());if(invalid){invalid.reportValidity();return}history.pushState({nsAuthPanel:'registerPanel',nsRegStep:2},'',location.href);setRegStep(2);$('regMsg').textContent=''};
 
 $('legalBtn').onclick=()=>modal(`<div class="about">${aboutText}</div>${actions('','','Close')}`);
-$('loginForm').onsubmit=async e=>{e.preventDefault();const msg=$('authMsg');if(!sb){msg.textContent=offline;return}const btn=e.target.querySelector('[type=submit]');btn.disabled=true;msg.textContent='Signing in…';
+$('loginForm').onsubmit=async e=>{e.preventDefault();const msg=$('authMsg');if(!sb){msg.textContent=offline;return}const btn=e.target.querySelector('[type=submit]'),original=btn.innerHTML;btn.disabled=true;btn.innerHTML='<span class="ns-spinner" aria-hidden="true"></span>Signing in securely…';msg.textContent='Checking your account securely…';
  localStorage.setItem('northstar.remember',$('rememberMe').checked?'1':'0');
- try{const {data,error}=await sb.auth.signInWithPassword({email:$('loginEmail').value.trim(),password:$('loginPassword').value});if(error)msg.textContent=error.message;else{msg.textContent='';openApp(data.user)}}catch(err){msg.textContent='Unable to sign in. Check your connection.'}finally{btn.disabled=false}};
+ try{const {data,error}=await sb.auth.signInWithPassword({email:$('loginEmail').value.trim(),password:$('loginPassword').value});if(error){msg.textContent=error.message;msg.setAttribute('role','alert')}else{msg.textContent='';openApp(data.user)}}catch(err){msg.textContent='Unable to sign in. Check your connection and try again.'}finally{btn.disabled=false;btn.innerHTML=original}};
 $('registerForm').onsubmit=async e=>{e.preventDefault();if(regStep!==2)return;const msg=$('regMsg'),pass=$('regPassword').value;if(!$('regAddress').value.trim()){msg.textContent='Please enter your residential address.';$('regAddress').focus();return}if(pass.length<10){msg.textContent='Password must contain at least 10 characters.';return}if(pass!==$('regConfirm').value){msg.textContent='Passwords do not match.';return}if(!$('regTerms').checked){msg.textContent='Please accept the terms.';return}if(!sb){msg.textContent=offline;return}
  const v=i=>$(i).value.trim();msg.textContent='Creating account…';
  try{const {data,error}=await sb.auth.signUp({email:v('regEmail'),password:pass,options:{emailRedirectTo:redirect(),data:{first_name:v('regFirst'),last_name:v('regLast'),phone:v('regPhone'),address:v('regAddress')}}});if(error){msg.textContent=error.message;return}if(data.session)openApp(data.user);else{authPanel('loginPanel');$('authMsg').textContent='Check your email to confirm your account, then sign in.'}}catch(err){msg.textContent='Could not reach the account service.'}};
@@ -1531,59 +1561,9 @@ $('notifications').onclick=()=>go('notifications');
 if(sb){sb.auth.onAuthStateChange((event,session)=>{setTimeout(()=>{if(event==='SIGNED_OUT'){if(user)closeApp();return}if(session&&session.user){openApp(session.user);if(event==='PASSWORD_RECOVERY'&&!recovering){recovering=true;passwordModal(true)}}},0)})}
 
 
-/* Nine-screen portal bridge: Supabase remains the source of authentication. */
-const nsPortalFrame=$('nsPortalFrame');
-if(nsPortalFrame){nsPortalFrame.src='./northstar-portal.html';}
-function nsPortalReply(message){try{nsPortalFrame?.contentWindow?.postMessage(message,'*')}catch(e){}}
-function nsMaskPhone(phone){return phone.length>6?phone.slice(0,3)+'•••'+phone.slice(-4):phone}
-window.addEventListener('message',async event=>{
- if(!nsPortalFrame||event.source!==nsPortalFrame.contentWindow)return;
- const m=event.data||{};
- const fail=message=>nsPortalReply({type:'ns-auth-error',message:String(message||'The request could not be completed.')});
- if(!sb){fail(offline);return}
- try{
-  if(m.type==='ns-signin'){
-   if(!m.email||!m.password){fail('Enter your email and password.');return}
-   const {data,error}=await sb.auth.signInWithPassword({email:String(m.email).trim(),password:String(m.password)});
-   if(error){fail(error.message);return}
-   localStorage.setItem('northstar.remember','1');openApp(data.user);return;
-  }
-  if(m.type==='ns-forgot'){
-   const email=String(m.email||'').trim();if(!email.includes('@')){fail('Enter the email address associated with your account.');return}
-   const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:redirect()});
-   if(error){fail(error.message);return}nsPortalReply({type:'ns-reset-sent'});return;
-  }
-  if(m.type==='ns-register'){
-   const email=String(m.email||'').trim(),password=String(m.password||'');
-   if(!email.includes('@')||password.length<10){fail('Enter a valid email and a password of at least 10 characters.');return}
-   const {data,error}=await sb.auth.signUp({email,password,options:{emailRedirectTo:redirect(),data:{policy_number:String(m.policy||''),billing_zip:String(m.zip||'')}}});
-   if(error){fail(error.message);return}
-   if(data.session&&data.user){openApp(data.user);return}
-   nsPortalReply({type:'ns-registration-pending'});return;
-  }
-  if(m.type==='ns-send-otp'||m.type==='ns-resend-otp'){
-   const phone=String(m.phone||'');if(!(phone.startsWith('+1')&&phone.length===12&&Array.from(phone.slice(2)).every(c=>c>='0'&&c<='9'))){fail('Enter a valid 10-digit US mobile number.');return}
-   const {error}=await sb.auth.signInWithOtp({phone,options:{shouldCreateUser:false}});
-   if(error){fail(error.message);return}nsPortalReply({type:'ns-otp-sent',maskedPhone:nsMaskPhone(phone)});return;
-  }
-  if(m.type==='ns-verify-otp'){
-   const phone=String(m.phone||''),token=String(m.token||'');
-   if(!(phone.startsWith('+1')&&phone.length===12&&Array.from(phone.slice(2)).every(c=>c>='0'&&c<='9'))||token.length!==6||!Array.from(token).every(c=>c>='0'&&c<='9')){fail('Enter a valid phone number and six-digit code.');return}
-   const {data,error}=await sb.auth.verifyOtp({phone,token,type:'sms'});
-   if(error){fail(error.message);return}if(data.user){openApp(data.user);return}
-   fail('The code was accepted but no account session was returned.');return;
-  }
-  if(m.type==='ns-faceid'){
-   const {data,error}=await sb.auth.getSession();if(error){fail(error.message);return}
-   if(data.session?.user){openApp(data.session.user);return}
-   nsPortalReply({type:'ns-faceid-no-session'});return;
-  }
- }catch(error){fail(error?.message||'Unable to reach the account service. Check your connection.')}
-});
-
-// iPhone standalone left-edge swipe: use browser history to return to the exact previous screen.
+// Native iPhone left-edge swipe uses the existing in-app history.
 let nsEdgeStart=null;
 const nsStandalone=()=>!!(navigator.standalone||(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches));
 window.addEventListener('touchstart',e=>{if(!nsStandalone()||e.touches.length!==1)return;const t=e.touches[0];if(t.clientX<=22)nsEdgeStart={x:t.clientX,y:t.clientY,target:e.target}},{passive:true});
-window.addEventListener('touchend',e=>{if(!nsEdgeStart)return;const t=e.changedTouches[0],dx=t.clientX-nsEdgeStart.x,dy=Math.abs(t.clientY-nsEdgeStart.y),target=nsEdgeStart.target;nsEdgeStart=null;if(dx>82&&dy<75&&!target.closest('input,textarea,select,[contenteditable="true"]'))history.back()},{passive:true});
+window.addEventListener('touchend',e=>{if(!nsEdgeStart)return;const t=e.changedTouches[0],dx=t.clientX-nsEdgeStart.x,dy=Math.abs(t.clientY-nsEdgeStart.y),target=nsEdgeStart.target;nsEdgeStart=null;if(dx>78&&dy<70&&!target.closest('input,textarea,select,[contenteditable="true"]'))history.back()},{passive:true});
 </script></body></html>
