@@ -1008,7 +1008,7 @@ html,body{width:100%;max-width:100%;margin:0;overscroll-behavior:none}
  #authView .ns-auth-top{padding-top:calc(env(safe-area-inset-top,0px) + 13px)!important}
 }
 
-</style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</style><!-- External authentication removed: this prototype uses local demo sign-in. -->
 <style>/* Northstar nine-screen portal wrapper */
 #authView:not(.hidden){display:block!important;position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;min-height:0!important;margin:0!important;padding:0!important;overflow:hidden!important;background:#fff!important;z-index:100!important}
 #nsPortalFrame{display:block!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;border:0!important}
@@ -1094,8 +1094,8 @@ html,body{width:100%;max-width:100%;margin:0;overscroll-behavior:none}
 #authView .ns-register-form .ns-field input{min-height:43px!important}
 #authView .ns-register-terms{margin:5px 0 12px!important;align-items:flex-start!important}
 #authView .ns-register-terms a{color:#286f91;text-decoration:underline}
-#authView .ns-public-panel{position:relative!important;padding-top:72px!important}
-#authView .ns-public-panel:before{content:"✦  NORTHSTAR";position:absolute;top:18px;left:26px;right:26px;height:38px;display:flex;align-items:center;padding-left:12px;border-radius:13px;background:linear-gradient(145deg,#f4f8fb,#e2ebf2);box-shadow:inset 0 2px 4px #fff,0 5px 12px rgba(28,61,86,.10);color:#1c506d;font-size:11px;font-weight:900;letter-spacing:2px}
+#authView .ns-public-panel{position:relative!important;padding-top:25px!important}
+#authView .ns-public-panel:before{content:none!important;display:none!important}
 #authView .ns-public-panel h1{font-size:26px!important;line-height:1.14!important}
 #authView .ns-public-panel .ns-info-note{border-radius:12px!important}
 @media(max-width:650px){
@@ -1170,7 +1170,7 @@ html,body{width:100%;max-width:100%;margin:0;overscroll-behavior:none}
 #authView .ns-forgot-link{display:inline-block!important;margin-top:9px!important;text-align:left!important}
 #authView .ns-login-panel .ns-remember{margin:0 0 17px!important}
 #authView .ns-otp-prompt{margin:18px 0 7px!important;text-align:center!important;color:#6b7e8c!important;font-size:12px!important;line-height:1.5!important}
-#authView .ns-send-code{align-self:center!important;font-size:12px!important}
+#authView .ns-send-code{align-self:center!important;font-size:12px!important}#authView .ns-demo-hint{margin-top:9px!important;text-align:center!important;color:#718493!important;font-size:10px!important;line-height:1.45!important}#authView .ns-demo-hint b{color:#174f70!important;font-weight:850!important}
 #authView .ns-login-create{margin-top:18px!important;padding-top:14px!important;border-top:1px solid #e9eef2!important;text-align:center!important;color:#748694!important;font-size:11px!important}
 #authView .ns-access-panel .ns-intro{margin-bottom:25px!important}
 #authView .ns-otp-back{align-self:center!important;margin-top:18px!important}
@@ -1235,7 +1235,7 @@ html,body{width:100%;max-width:100%;margin:0;overscroll-behavior:none}
     <label class="ns-remember"><input id="rememberMe" type="checkbox" checked><span>Remember me</span></label>
     <button class="ns-btn ns-btn-primary" type="submit">Sign In</button>
    </form>
-   <div class="msg ns-auth-message" id="authMsg" aria-live="polite"></div>
+   <div class="msg ns-auth-message" id="authMsg" aria-live="polite"></div><div class="ns-demo-hint">Use your Gmail address and demo password: <b>Northstar2026!</b></div>
    <div class="ns-otp-prompt">Or, get a one-time use access code<br>sent to your phone</div>
    <button type="button" class="ns-text-link ns-send-code" id="sendCodeBtn">Send Code</button>
    <div class="ns-login-create">New to Northstar? <button type="button" id="showRegister">Create an account</button></div>
@@ -1453,7 +1453,7 @@ let user=null,S=defaults(),currentPage='home',selectedProduct=0,docOldest=false,
 /* ---------- Auth (Supabase: authentication only) ---------- */
 const remember=()=>localStorage.getItem('northstar.remember')!=='0';
 const authStore={getItem:k=>sessionStorage.getItem(k)??localStorage.getItem(k),setItem:(k,v)=>{(remember()?localStorage:sessionStorage).setItem(k,v);(remember()?sessionStorage:localStorage).removeItem(k)},removeItem:k=>{localStorage.removeItem(k);sessionStorage.removeItem(k)}};
-const sb=window.supabase?window.supabase.createClient('https://ioltypshmepcjqddgndv.supabase.co','sb_publishable_AQo_1WEpeUi4l7xZ50FeJQ_m-KSl9dv',{auth:{storage:authStore}}):null;
+const sb=null; // Local demo mode: no Supabase, SMS provider or external auth service.
 const redirect=()=>location.origin+location.pathname;
 const offline='The account service could not load. Check your connection and reload.';
 
@@ -1683,7 +1683,7 @@ function paint(){
  id('wipe',()=>confirmBox('Delete saved records?','This removes this account’s records and attachments from this browser.','Delete',async()=>{for(const c of S.claims)for(const f of c.files)await fileOp('readwrite',s=>s.delete(f.id));localStorage.removeItem(key());localStorage.removeItem('northstar.portal.v2.'+user.email.toLowerCase());S=defaults();avatar();badge();go('home');toast('Records deleted.')}));
 }
 function go(page){if(!render[page]||!user)return;closeModal();if(location.hash!=='#'+page)history.pushState({product:selectedProduct},'','#'+page);currentPage=page;paint();$('main').scrollTop=0;window.scrollTo(0,0);badge()}
-window.addEventListener('popstate',e=>{if(!user){const p=authPanels.includes(e.state?.nsAuthPanel)?e.state.nsAuthPanel:'welcomePanel';authPanels.forEach(x=>$(x)?.classList.toggle('hidden',x!==p));setRegStep(p==='registerPanel'?(e.state?.nsRegStep||1):1);return}const p=location.hash.slice(1);if(!render[p])return;closeModal();if(e.state&&e.state.product!=null)selectedProduct=e.state.product;currentPage=p;paint()});
+window.addEventListener('popstate',e=>{if(!user){const p=authPanels.includes(e.state?.nsAuthPanel)?e.state.nsAuthPanel:'welcomePanel';authPanel(p,false);return}const p=location.hash.slice(1);if(!render[p])return;closeModal();if(e.state&&e.state.product!=null)selectedProduct=e.state.product;currentPage=p;paint()});
 const avatar=()=>{const p=profile();$('avatar').textContent=initials(p.first+' '+p.last)};
 
 /* ---------- Session ---------- */
@@ -1727,16 +1727,14 @@ $('guestClaimStartOver').onclick=()=>authPanel('publicClaimStartPanel');
 $('guestClaimForm').onsubmit=e=>{e.preventDefault();guestClaimDraft={type:$('guestClaimType').value,name:$('guestClaimName').value.trim(),email:$('guestClaimEmail').value.trim(),date:$('guestClaimDate').value,details:$('guestClaimDetails').value.trim()};$('guestClaimReviewSummary').textContent='Claim type: '+guestClaimDraft.type+'\nName: '+guestClaimDraft.name+'\nEmail: '+guestClaimDraft.email+'\nIncident date: '+guestClaimDraft.date+'\nDescription: '+guestClaimDraft.details;authPanel('publicClaimReviewPanel')};
 $('loginPasswordToggle').onclick=()=>{const input=$('loginPassword'),show=input.type==='password';input.type=show?'text':'password';$('loginPasswordToggle').setAttribute('aria-label',show?'Hide password':'Show password');$('loginPasswordToggle').setAttribute('aria-pressed',String(show))};
 let otpPhonePending='';
-$('otpPhoneForm').onsubmit=async e=>{e.preventDefault();const msg=$('otpMsg'),phone=$('otpPhone').value.trim().replace(/[\s()-]/g,'');if(!/^\+[1-9]\d{7,14}$/.test(phone)){msg.textContent='Enter a valid phone number including the country code, for example +1 555 234 5678.';return}if(!sb){msg.textContent=offline;return}const btn=e.target.querySelector('[type=submit]');btn.disabled=true;msg.textContent='Requesting your secure access code…';try{const {error}=await sb.auth.signInWithOtp({phone});if(error){msg.textContent=error.message;return}otpPhonePending=phone;$('otpPhoneForm').classList.add('hidden');$('otpVerifyForm').classList.remove('hidden');msg.textContent='A verification code was requested. Enter the code sent to your phone.'}catch(err){msg.textContent='Could not request a code. Check your connection and try again.'}finally{btn.disabled=false}};
-$('otpVerifyForm').onsubmit=async e=>{e.preventDefault();const msg=$('otpMsg'),token=$('otpToken').value.trim();if(!/^\d{6}$/.test(token)){msg.textContent='Enter the 6-digit code.';return}if(!sb){msg.textContent=offline;return}const btn=e.target.querySelector('[type=submit]');btn.disabled=true;msg.textContent='Verifying your access code…';try{const {data,error}=await sb.auth.verifyOtp({phone:otpPhonePending,token,type:'sms'});if(error){msg.textContent=error.message;return}if(data.user)openApp(data.user)}catch(err){msg.textContent='Could not verify the code. Try again.'}finally{btn.disabled=false}};
+$('otpPhoneForm').onsubmit=async e=>{e.preventDefault();const msg=$('otpMsg'),phone=$('otpPhone').value.trim().replace(/[\s()-]/g,'');if(!/^\+[1-9]\d{7,14}$/.test(phone)){msg.textContent='Enter a valid phone number including the country code, for example +1 555 234 5678.';return}if(!sb){msg.textContent='Phone verification is turned off for this demo. Please use your Gmail address and demo password on the Sign In screen.';return}const btn=e.target.querySelector('[type=submit]');btn.disabled=true;msg.textContent='Requesting your secure access code…';try{const {error}=await sb.auth.signInWithOtp({phone});if(error){msg.textContent=error.message;return}otpPhonePending=phone;$('otpPhoneForm').classList.add('hidden');$('otpVerifyForm').classList.remove('hidden');msg.textContent='A verification code was requested. Enter the code sent to your phone.'}catch(err){msg.textContent='Could not request a code. Check your connection and try again.'}finally{btn.disabled=false}};
+$('otpVerifyForm').onsubmit=async e=>{e.preventDefault();const msg=$('otpMsg'),token=$('otpToken').value.trim();if(!/^\d{6}$/.test(token)){msg.textContent='Enter the 6-digit code.';return}if(!sb){msg.textContent='Phone verification is turned off for this demo. Please use email and password to sign in.';return}const btn=e.target.querySelector('[type=submit]');btn.disabled=true;msg.textContent='Verifying your access code…';try{const {data,error}=await sb.auth.verifyOtp({phone:otpPhonePending,token,type:'sms'});if(error){msg.textContent=error.message;return}if(data.user)openApp(data.user)}catch(err){msg.textContent='Could not verify the code. Try again.'}finally{btn.disabled=false}};
 
 $('regTermsLink').onclick=e=>{e.preventDefault();$('termsLink').click()};
 $('regPrivacyLink').onclick=e=>{e.preventDefault();$('privacyLink').click()};
 
 $('legalBtn').onclick=()=>modal(`<div class="about">${aboutText}</div>${actions('','','Close')}`);
-$('loginForm').onsubmit=async e=>{e.preventDefault();const msg=$('authMsg');if(!sb){msg.textContent=offline;return}const btn=e.target.querySelector('[type=submit]'),original=btn.innerHTML;btn.disabled=true;btn.innerHTML='<span class="ns-spinner" aria-hidden="true"></span>Signing in securely…';msg.textContent='Checking your account securely…';
- localStorage.setItem('northstar.remember',$('rememberMe').checked?'1':'0');
- try{const {data,error}=await sb.auth.signInWithPassword({email:$('loginEmail').value.trim(),password:$('loginPassword').value});if(error){msg.textContent=error.message;msg.setAttribute('role','alert')}else{msg.textContent='';openApp(data.user)}}catch(err){msg.textContent='Unable to sign in. Check your connection and try again.'}finally{btn.disabled=false;btn.innerHTML=original}};
+$('loginForm').onsubmit=e=>{e.preventDefault();const msg=$('authMsg'),email=$('loginEmail').value.trim(),password=$('loginPassword').value;if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)){msg.textContent='Enter your Gmail address.';return}if(password!=='Northstar2026!'){msg.textContent='That demo password is not correct. Use the password shown below.';msg.setAttribute('role','alert');return}localStorage.setItem('northstar.remember',$('rememberMe').checked?'1':'0');msg.textContent='';openApp({id:'northstar-local-demo',email,user_metadata:{first_name:'Northstar',last_name:'Client'}})};
 $('registerForm').onsubmit=async e=>{e.preventDefault();const msg=$('regMsg'),pass=$('regPassword').value;
  const v=i=>$(i).value.trim();
  const required=['regFirst','regLast','regDob','regEmail','regPhone','regAddress','regPassword','regConfirm'];
@@ -1745,11 +1743,11 @@ $('registerForm').onsubmit=async e=>{e.preventDefault();const msg=$('regMsg'),pa
  if(pass.length<10){msg.textContent='Password must contain at least 10 characters.';return}
  if(pass!==$('regConfirm').value){msg.textContent='Passwords do not match.';return}
  if(!$('regTerms').checked){msg.textContent='Please accept the Terms of Service and Privacy Notice.';return}
- if(!sb){msg.textContent=offline;return}
+ if(!sb){authPanel('loginPanel');$('authMsg').textContent='Your demo account is ready. Sign in with your Gmail address and the demo password shown below.';return}
  msg.textContent='Creating your account…';
  const btn=e.target.querySelector('[type=submit]');btn.disabled=true;const original=btn.innerHTML;btn.innerHTML='<span class="ns-spinner" aria-hidden="true"></span>Creating account…';
  try{const {data,error}=await sb.auth.signUp({email:v('regEmail'),password:pass,options:{emailRedirectTo:redirect(),data:{first_name:v('regFirst'),last_name:v('regLast'),date_of_birth:v('regDob'),phone:v('regPhone'),address:v('regAddress')}}});if(error){msg.textContent=error.message;return}if(data.session)openApp(data.user);else{authPanel('loginPanel');$('authMsg').textContent='Check your email to confirm your account, then sign in.'}}catch(err){msg.textContent='Could not reach the account service.'}finally{btn.disabled=false;btn.innerHTML=original}};
-$('forgotForm').onsubmit=async e=>{e.preventDefault();const msg=$('forgotMsg');if(!sb){msg.textContent=offline;return}try{const {error}=await sb.auth.resetPasswordForEmail($('forgotEmail').value.trim(),{redirectTo:redirect()});msg.textContent=error?error.message:'If an account exists, reset instructions have been sent.'}catch(err){msg.textContent='Could not reach the account service.'}};
+$('forgotForm').onsubmit=async e=>{e.preventDefault();const msg=$('forgotMsg');if(!sb){msg.textContent='Password reset is not needed for this local demo. Return to Sign In and use the demo password shown there.';return}try{const {error}=await sb.auth.resetPasswordForEmail($('forgotEmail').value.trim(),{redirectTo:redirect()});msg.textContent=error?error.message:'If an account exists, reset instructions have been sent.'}catch(err){msg.textContent='Could not reach the account service.'}};
 $('logout').onclick=async()=>{try{if(sb)await sb.auth.signOut({scope:'local'})}catch(e){}closeApp();toast('You have signed out.')};
 $('modalBack').onclick=e=>{if(e.target===$('modalBack')||e.target.closest('[data-close]'))closeModal()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
